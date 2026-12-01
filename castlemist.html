@@ -19,6 +19,8 @@
 </head>
 <body class="case">
 
+<a class="skip" href="#main">Skip to content</a>
+
 <svg class="defs" aria-hidden="true"><filter id="rough" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.9 0 0 0 1.42" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 
 <header class="top">
@@ -32,17 +34,16 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
   <div class="head">
-    <p class="label">Case study · 2026</p>
     <h1>castlemist</h1>
     <span class="stroke" aria-hidden="true"></span>
     <p class="lede">I took a tool for looking inside a game's files and taught it to get characters and whole maps out, rigged and ready for Blender, Unity and VRChat.</p>
     <dl class="facts">
       <div><dt>My role</dt><dd>Maintainer of the fork</dd></div>
       <div><dt>Built with</dt><dd>C++20, Win32, Direct3D 11</dd></div>
-      <div><dt>Status</dt><dd>Active</dd></div>
+      <div><dt>Status</dt><dd>Active, 474 commits ahead of the original</dd></div>
       <div><dt>Source</dt><dd><a href="https://github.com/spjinx/castlemist">github.com/spjinx/castlemist</a></dd></div>
     </dl>
   </div>
@@ -104,14 +105,19 @@
     <section>
       <h2>How it fits together</h2>
       <p>The original code is organised in layers, where each layer may only depend on the ones below it. I kept that rule and added three layers of my own, marked here:</p>
-      <pre class="stack">app        the program entry point
- └ ui        windows, dialogs, the content browser
-    ├ <b>ripper      character assembly, dyes, looks, VRChat export</b>
-    │  └ <b>exportgltf  glTF writer for models, maps and characters</b>
-    ├ <b>character   API client, key storage, character manifest</b>
-    ├ render     Direct3D 11 renderers
-    ├ extract    turns an archive entry into something previewable
-    └ db, core, native   index, byte readers, archive and format decoders</pre>
+      <ul>
+        <li>app: the program entry point</li>
+        <li>ui: windows, dialogs and the content browser, which sits on top of:
+          <ul>
+            <li><strong>ripper (mine):</strong> character assembly, dyes, looks and the VRChat export</li>
+            <li><strong>exportgltf (mine):</strong> the glTF writer for models, maps and characters</li>
+            <li><strong>character (mine):</strong> the API client, key storage and character manifest</li>
+            <li>render: the Direct3D 11 renderers</li>
+            <li>extract: turns an archive entry into something previewable</li>
+            <li>db, core and native: the index, byte readers, and archive and format decoders</li>
+          </ul>
+        </li>
+      </ul>
       <p>Keeping the export code out of the user interface paid off twice: the same exporter runs from a command-line tool with no window, and each layer has its own tests.</p>
     </section>
 
@@ -132,15 +138,6 @@
       </ul>
     </section>
 
-    <section>
-      <h2>By the numbers</h2>
-      <div class="numbers">
-        <div><strong>474</strong><span>commits ahead of the original</span></div>
-        <div><strong>3</strong><span>new layers: character, ripper, exportgltf</span></div>
-        <div><strong>168,000</strong><span>game names searchable offline</span></div>
-        <div><strong>3</strong><span>targets: Blender, Unity, VRChat</span></div>
-      </div>
-    </section>
 
     <section>
       <h2>What I learned</h2>
