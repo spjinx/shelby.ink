@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>castlemist case study · Shelby Jenkins</title>
+<meta name="description" content="How I extended castlemist, a Guild Wars 2 archive explorer, to export rigged characters and whole maps into Blender, Unity and VRChat.">
+<meta property="og:title" content="castlemist case study">
+<meta property="og:description" content="Extending a Guild Wars 2 archive explorer to export rigged characters and whole maps into Blender, Unity and VRChat.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shelby.ink/castlemist.html">
+<meta property="og:image" content="https://shelby.ink/assets/castlemist/ripper.webp">
+<link rel="canonical" href="https://shelby.ink/castlemist.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M5 21c6-9 15-12 23-10-7 2-12 6-15 13-2-3-5-4-8-3z' fill='%23e9eef7'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%237ea8ff'/%3E%3C/svg%3E">
+<script>document.documentElement.className = "js";</script>
+<script defer src="js/reveal.js" onerror="document.documentElement.className=''"></script>
+<script defer src="js/header-ink.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case">
+
+<svg class="defs" aria-hidden="true"><filter id="rough" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.9 0 0 0 1.42" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html">shelby<span>.ink</span></a>
+    <nav aria-label="Site">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="head">
+    <p class="label">Case study · 2026</p>
+    <h1>castlemist</h1>
+    <span class="stroke" aria-hidden="true"></span>
+    <p class="lede">I took a tool for looking inside a game's files and taught it to get characters and whole maps out, rigged and ready for Blender, Unity and VRChat.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Maintainer of the fork</dd></div>
+      <div><dt>Built with</dt><dd>C++20, Win32, Direct3D 11</dd></div>
+      <div><dt>Status</dt><dd>Active</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/spjinx/castlemist">github.com/spjinx/castlemist</a></dd></div>
+    </dl>
+  </div>
+
+  <article>
+
+    <section>
+      <h2>Where it started</h2>
+      <p>Guild Wars 2 keeps nearly everything in one large archive file, <code>Gw2.dat</code>. castlemist is a Windows program that opens that archive and previews what is inside: textures, 3D models, maps, audio and video, without launching the game.</p>
+      <p>It was created by <a href="https://github.com/R-Hidayatullah/castlemist">Ridwan Hidayatullah</a>. He wrote the archive reader, the format decoders, the renderers and the reverse-engineering notes that all of my work stands on. None of the formats are documented; they were recovered from the game client.</p>
+      <figure>
+        <img src="assets/castlemist/model.webp" width="1400" height="758" alt="castlemist previewing a 3D model from the game archive" loading="lazy" decoding="async">
+        <figcaption>The explorer previewing a model, with its materials, skeleton and animation.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>What I needed that it didn't do</h2>
+      <p>The original is a viewer. You can look at a model, but you get it one file at a time, addressed by a number, with no way to tell which files make up the character you actually play.</p>
+      <p>I do 3D work and spend time in VRChat, so I wanted something different: pick my own character, and get it out as one rigged, correctly coloured model I could open in Blender. That is a different job from browsing an archive, and the original was never meant to do it. So I kept my fork going in that direction.</p>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+
+      <h3>Character Ripper</h3>
+      <p>You give it a Guild Wars 2 API key. It lists your characters, works out what one is wearing, and resolves every piece to the files in your own copy of the game. From there it can:</p>
+      <ul>
+        <li>export each armor piece, weapon and back item as its own dyed <code>.glb</code> model, fitted to the right race;</li>
+        <li>assemble the whole character onto one skeleton as a single rigged, upright model, including the body, armor, weapons on their holsters, and cloth such as capes and hair;</li>
+        <li>change the look first: face, hair, skin and every colour, chosen from the game's own palettes, with face sliders that export as blend shapes;</li>
+        <li>build a VRChat-ready humanoid avatar through Blender.</li>
+      </ul>
+      <div class="pair">
+        <figure>
+          <img src="assets/castlemist/ripper.webp" width="1059" height="878" alt="The Character Ripper dialog listing a character's equipment" loading="lazy" decoding="async">
+          <figcaption>The Character Ripper resolving a character's equipment to game files.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/castlemist/look.webp" width="1092" height="842" alt="The Edit look dialog with picture grids for face and hair choices" loading="lazy" decoding="async">
+          <figcaption>Editing a character's look before export.</figcaption>
+        </figure>
+      </div>
+
+      <h3>A full glTF exporter, for models and for whole maps</h3>
+      <p>glTF is the open 3D format that Blender, Unity and most other tools read. I wrote an exporter that handles single models, assembled characters and entire maps. A map is too big for one file, so it is split into cells sized by a triangle and texture budget. Each cell carries its terrain, water, props and collision, and a manifest file describes how they fit together. The manifest has a published schema and is checked against it every time one is written.</p>
+
+      <h3>Importers for Blender and Unity</h3>
+      <p>An export is only useful if it opens cleanly. The Blender importer rebuilds a world as collections with instanced props, colliders, sky and sun. The Unity importer does the same with materials, prefabs and colliders.</p>
+
+      <h3>Names instead of numbers</h3>
+      <p>The archive addresses everything by file number, while players know things by name. I connected the two using the game's own content tables and the public API, so every file shows what uses it. You can search for an item by name and jump straight to its model, or paste an in-game chat link and land on its assets. About 168,000 names are downloaded once and cached, so searching never waits on the network.</p>
+      <figure>
+        <img src="assets/castlemist/names.webp" width="1400" height="758" alt="The file list sorted by in-game name, with a panel showing which skin and items use the selected model" loading="lazy" decoding="async">
+        <figcaption>The file list sorted by in-game name. The panel on the right shows which skin uses the selected model and which items unlock it.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>How it fits together</h2>
+      <p>The original code is organised in layers, where each layer may only depend on the ones below it. I kept that rule and added three layers of my own, marked here:</p>
+      <pre class="stack">app        the program entry point
+ └ ui        windows, dialogs, the content browser
+    ├ <b>ripper      character assembly, dyes, looks, VRChat export</b>
+    │  └ <b>exportgltf  glTF writer for models, maps and characters</b>
+    ├ <b>character   API client, key storage, character manifest</b>
+    ├ render     Direct3D 11 renderers
+    ├ extract    turns an archive entry into something previewable
+    └ db, core, native   index, byte readers, archive and format decoders</pre>
+      <p>Keeping the export code out of the user interface paid off twice: the same exporter runs from a command-line tool with no window, and each layer has its own tests.</p>
+    </section>
+
+    <section>
+      <h2>One bug worth telling</h2>
+      <p>Maps were rendering inside out. Hills showed up as craters, props hung in the air, and the camera started underneath the ground looking up. Two of the display toggles also seemed to do nothing.</p>
+      <p>It was one wrong assumption. The viewer treated the game's Z axis as pointing up, and in this game it points down. I fixed it as a single viewing convention and left the geometry untouched, then worked through what the flip had been hiding: camera placement, terrain and water lighting, and mouse controls that had only felt right because two errors cancelled out.</p>
+      <p>The same investigation showed that foliage was being placed wrongly: one model at the centre of each zone, loaded from a file that wasn't a model at all, so nothing appeared. I replaced it with the game's real scatter method, which walks a grid of cells across the map and looks up a model for each. On the map I tested, 23 zones went from placing nothing to 7,156 correctly placed plants.</p>
+    </section>
+
+    <section>
+      <h2>Care I took</h2>
+      <ul>
+        <li><strong>Your key stays yours.</strong> API keys are stored on your own computer and sent only to the official Guild Wars 2 API.</li>
+        <li><strong>No game files are shipped.</strong> Everything is built from the copy of the game already on your machine.</li>
+        <li><strong>Credit is explicit.</strong> The project README has a table of what the original author wrote and what I added.</li>
+        <li><strong>Exports fail safely.</strong> The exporter checks every write and reports a problem instead of leaving a half-written folder that looks complete.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>By the numbers</h2>
+      <div class="numbers">
+        <div><strong>474</strong><span>commits ahead of the original</span></div>
+        <div><strong>3</strong><span>new layers: character, ripper, exportgltf</span></div>
+        <div><strong>168,000</strong><span>game names searchable offline</span></div>
+        <div><strong>3</strong><span>targets: Blender, Unity, VRChat</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What I learned</h2>
+      <ul>
+        <li>How to extend someone else's codebase without bending it: follow its structure, keep my additions in their own layers, and say clearly whose work is whose.</li>
+        <li>How real-time assets are actually put together, from skeletons and dye channels to terrain tiles, which has made me a better 3D artist as well as a better programmer.</li>
+        <li>That a wrong assumption about something as basic as which way is up can show up as five unrelated-looking bugs.</li>
+      </ul>
+      <p class="note">castlemist is not affiliated with or endorsed by ArenaNet or NCSOFT. Guild Wars 2 and its assets are their property.</p>
+      <p class="actions">
+        <a class="btn primary" href="https://github.com/spjinx/castlemist">View the source</a>
+        <a class="btn" href="index.html#projects">Back to projects</a>
+      </p>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Shelby Jenkins · shelby.ink</p></div>
+</footer>
+
+</body>
+</html>
