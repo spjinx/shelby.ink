@@ -118,6 +118,13 @@ h2::after { content: ""; display: block; width: 4.5rem; height: .4rem; margin-to
 .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4) var(--space-5); }
 .edu > div { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
 .gap { margin-top: var(--space-3); }
+/* coursework opens on request; the browser's own disclosure control, restyled only in colour */
+details { display: grid; gap: var(--space-1); }
+summary { width: fit-content; cursor: pointer; color: var(--accent); }
+summary:hover { color: var(--foreground); }
+summary:active { color: var(--muted); }
+details[open] summary { margin-bottom: var(--space-1); }
+details .list + .list { margin-top: var(--space-1); }
 
 .contact .wrap { display: grid; gap: var(--space-2); justify-items: start; }
 .contact h2 { margin-bottom: var(--space-2); }
@@ -170,6 +177,7 @@ footer .wrap { padding-block: var(--space-4); }
 .js .actions .btn { opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; }
 .js .actions.seen .btn { opacity: 1; transform: none; }
 .js .actions.seen .btn:nth-child(2) { transition-delay: .12s; }
+.js .actions.seen .btn:nth-child(3) { transition-delay: .24s; }
 
 /* 3. Flower video: fixed to the right of the window behind every section, soft on all sides,
       dimmed by js/backdrop.js as you scroll. */
