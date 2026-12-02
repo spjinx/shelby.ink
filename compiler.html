@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mC compiler case study · Shelby Jenkins</title>
+<meta name="description" content="How a compiler for a small C-like language works, from reading text to writing MIPS assembly, and how it was built up in phases.">
+<meta property="og:title" content="mC compiler case study">
+<meta property="og:description" content="A compiler for a small C-like language, from text to MIPS assembly.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shelby.ink/compiler.html">
+<link rel="canonical" href="https://shelby.ink/compiler.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M5 21c6-9 15-12 23-10-7 2-12 6-15 13-2-3-5-4-8-3z' fill='%23e9eef7'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%237ea8ff'/%3E%3C/svg%3E">
+<script>document.documentElement.className = "js";</script>
+<script defer src="js/reveal.js" onerror="document.documentElement.className=''"></script>
+<script defer src="js/header-ink.js"></script>
+<script defer src="js/uml.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true"><filter id="rough" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.9 0 0 0 1.42" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html">shelby<span>.ink</span></a>
+    <nav aria-label="Site">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="assets/Shelby-Jenkins-Resume.pdf">Résumé</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="head">
+    <h1>A compiler for mC</h1>
+    <span class="stroke" aria-hidden="true"></span>
+    <p class="lede">A program that reads a small C-like language and writes MIPS assembly that runs. Built in phases, each one standing on the last.</p>
+    <dl class="facts">
+      <div><dt>Course</dt><dd>Compiler Construction, Texas State University</dd></div>
+      <div><dt>Built with</dt><dd>C, Flex, Bison, MIPS assembly</dd></div>
+      <div><dt>When</dt><dd>Spring 2026</dd></div>
+      <div><dt>Source</dt><dd>Not published, by course rules</dd></div>
+    </dl>
+  </div>
+
+  <article>
+
+    <section>
+      <h2>What it is</h2>
+      <p>A compiler turns a program people can read into instructions a processor can run. This one takes mC, a small language that looks like C, with integers, characters, arrays, functions, conditions and loops. It produces MIPS assembly, which runs in the SPIM simulator.</p>
+      <p>The course materials are the instructor’s and may not be posted, so there is no code on this page or on my GitHub. What follows is how it works, in my own words.</p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <p>A compiler is a pipeline. Each stage takes what the last one produced and turns it into something closer to the machine. Select a stage to see what it does.</p>
+      <figure class="diagram" data-select>
+        <div class="scroll"><svg class="uml" width="1100" height="255" viewBox="0 0 1100 255" role="img" aria-labelledby="t-mc-pipeline"><title id="t-mc-pipeline">The compiler pipeline: source, scanner, parser, semantic checks, code generator, assembly</title><defs><marker id="arrow-mc-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="uml-box engine" data-name="Source file"><rect x="15" y="20" width="150" height="60"/><text class="uml-name" x="25" y="44">Source file</text><text class="uml-kind" x="25" y="64">a program in mC</text></g><path class="uml-edge" data-from="Source file" data-to="Scanner" d="M165 50 L199 50" marker-end="url(#arrow-mc-pipeline)"/><g class="uml-box cs" data-name="Scanner"><rect x="199" y="20" width="150" height="60"/><text class="uml-name" x="209" y="44">Scanner</text><text class="uml-kind" x="209" y="64">text to tokens</text></g><path class="uml-edge" data-from="Scanner" data-to="Parser" d="M349 50 L383 50" marker-end="url(#arrow-mc-pipeline)"/><g class="uml-box cs" data-name="Parser"><rect x="383" y="20" width="150" height="60"/><text class="uml-name" x="393" y="44">Parser</text><text class="uml-kind" x="393" y="64">tokens to a tree</text></g><path class="uml-edge" data-from="Parser" data-to="Semantic checks" d="M533 50 L567 50" marker-end="url(#arrow-mc-pipeline)"/><g class="uml-box cs" data-name="Semantic checks"><rect x="567" y="20" width="150" height="60"/><text class="uml-name" x="577" y="44">Semantic checks</text><text class="uml-kind" x="577" y="64">does it make sense</text></g><path class="uml-edge" data-from="Semantic checks" data-to="Code generator" d="M717 50 L751 50" marker-end="url(#arrow-mc-pipeline)"/><g class="uml-box cs" data-name="Code generator"><rect x="751" y="20" width="150" height="60"/><text class="uml-name" x="761" y="44">Code generator</text><text class="uml-kind" x="761" y="64">tree to assembly</text></g><path class="uml-edge" data-from="Code generator" data-to="MIPS assembly" d="M901 50 L935 50" marker-end="url(#arrow-mc-pipeline)"/><g class="uml-box engine" data-name="MIPS assembly"><rect x="935" y="20" width="150" height="60"/><text class="uml-name" x="945" y="44">MIPS assembly</text><text class="uml-kind" x="945" y="64">runs in SPIM</text></g><g class="uml-box gd" data-name="Syntax tree"><rect x="383" y="150" width="150" height="60"/><text class="uml-name" x="393" y="174">Syntax tree</text><text class="uml-kind" x="393" y="194">33 kinds of node</text></g><g class="uml-box gd" data-name="Symbol table"><rect x="567" y="150" width="150" height="60"/><text class="uml-name" x="577" y="174">Symbol table</text><text class="uml-kind" x="577" y="194">one table per scope</text></g><path class="uml-edge" data-from="Parser" data-to="Syntax tree" d="M458 80 L458 150" marker-end="url(#arrow-mc-pipeline)"/><text class="uml-label" data-from="Parser" data-to="Syntax tree" x="466" y="120" text-anchor="start">builds</text><path class="uml-edge" data-from="Parser" data-to="Symbol table" d="M513 80 L513 115 L607 115 L607 150" marker-end="url(#arrow-mc-pipeline)"/><text class="uml-label" data-from="Parser" data-to="Symbol table" x="615" y="138" text-anchor="start">fills</text><path class="uml-edge" data-from="Semantic checks" data-to="Symbol table" d="M672 80 L672 150" marker-end="url(#arrow-mc-pipeline)"/><text class="uml-label" data-from="Semantic checks" data-to="Symbol table" x="680" y="120" text-anchor="start">looks up</text><path class="uml-edge" data-from="Code generator" data-to="Syntax tree" d="M826 80 L826 235 L458 235 L458 210" marker-end="url(#arrow-mc-pipeline)"/><text class="uml-label" data-from="Code generator" data-to="Syntax tree" x="642" y="228" text-anchor="middle">walks</text></svg></div>
+        <figcaption>The pipeline. Blue boxes are stages; dashed boxes are the two structures they share.</figcaption>
+      </figure>
+      <h3>Scanner</h3>
+      <p>The scanner reads raw text and groups characters into tokens: a keyword, a name, a number, an operator. It knows 32 kinds. After this stage nothing downstream ever looks at individual characters again.</p>
+      <h3>Parser</h3>
+      <p>The parser holds the grammar, the rules for which tokens may follow which. As it recognises each rule it builds a node in a syntax tree, so by the end the whole program exists as one tree with 33 possible kinds of node. An assignment becomes a node with the target on one side and the expression on the other; a loop becomes a node holding its condition and its body.</p>
+      <h3>Symbol table</h3>
+      <p>Every time the program declares a name, the compiler records it: its type, and whether it is a single value, an array or a function. Each scope gets its own table, and the tables are linked as a tree. Looking up a name starts in the innermost scope and walks outward, which is exactly how a local variable hides a global one of the same name.</p>
+      <h3>Semantic checks</h3>
+      <p>A program can follow the grammar perfectly and still be wrong. This stage reports, with a line number:</p>
+      <ul>
+        <li>a variable or function used without being declared;</li>
+        <li>a name declared twice in the same scope;</li>
+        <li>a value of the wrong type in an assignment;</li>
+        <li>an array declared with size zero, indexed with something that is not an integer, or indexed with a constant that is out of range;</li>
+        <li>an ordinary variable used as if it were an array.</li>
+      </ul>
+      <h3>Code generator</h3>
+      <p>The last stage walks the tree and writes assembly. It goes over each function twice. The first pass only looks for local variables and decides where each will live. The second pass writes the instructions: load the operands into registers, do the arithmetic, store the result.</p>
+      <p>Conditions and loops have no direct equivalent in assembly, so they become labels and jumps. A loop is a label at the top, a test that jumps past the end when it fails, the body, and a jump back to the top.</p>
+    </section>
+
+    <section>
+      <h2>Where variables live</h2>
+      <p>Assembly has no variables, only memory addresses and a few registers. So each function call gets a block of memory on the stack, its frame, and every local variable becomes a fixed distance from one register, the frame pointer.</p>
+      <figure class="diagram" data-select>
+        <div class="scroll"><svg class="uml" width="570" height="348" viewBox="0 0 570 348" role="img" aria-labelledby="t-mc-frame"><title id="t-mc-frame">Layout of one function call on the stack</title><defs><marker id="arrow-mc-frame" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="uml-box cs" data-name="saved return address"><rect x="150" y="20" width="280" height="44"/><text class="uml-name" x="162" y="47">saved return address</text></g><text class="uml-label" x="138" y="47" text-anchor="end">$fp + 0</text><g class="uml-box cs" data-name="saved caller frame pointer"><rect x="150" y="64" width="280" height="44"/><text class="uml-name" x="162" y="91">saved caller frame pointer</text></g><text class="uml-label" x="138" y="91" text-anchor="end">$fp - 4</text><g class="uml-box gd" data-name="first local variable"><rect x="150" y="108" width="280" height="44"/><text class="uml-name" x="162" y="135">first local variable</text></g><text class="uml-label" x="138" y="135" text-anchor="end">$fp - 8</text><g class="uml-box gd" data-name="second local variable"><rect x="150" y="152" width="280" height="44"/><text class="uml-name" x="162" y="179">second local variable</text></g><text class="uml-label" x="138" y="179" text-anchor="end">$fp - 12</text><g class="uml-box gd" data-name="array element 0"><rect x="150" y="196" width="280" height="44"/><text class="uml-name" x="162" y="223">array element 0</text></g><text class="uml-label" x="138" y="223" text-anchor="end">$fp - 16</text><g class="uml-box gd" data-name="array element 1"><rect x="150" y="240" width="280" height="44"/><text class="uml-name" x="162" y="267">array element 1</text></g><text class="uml-label" x="138" y="267" text-anchor="end">$fp - 20</text><g class="uml-box engine" data-name="… rest of the frame"><rect x="150" y="284" width="280" height="44"/><text class="uml-name" x="162" y="311">… rest of the frame</text></g><text class="uml-label" x="442" y="47">← frame pointer</text><text class="uml-label" x="442" y="322">← stack pointer</text><path class="uml-edge" d="M60 40 L60 298" marker-end="url(#arrow-mc-frame)"/><text class="uml-label" x="60" y="328" text-anchor="middle">lower addresses</text></svg></div>
+        <figcaption>One function’s frame. Select a slot to see what it holds.</figcaption>
+      </figure>
+      <p>On entry a function makes room for its frame and saves two things it must restore later. On exit it puts them back and returns. Getting this exactly right matters more than anything else in the code generator: one wrong offset and a function quietly overwrites its own return address.</p>
+      <p>Registers are handed out in order while working through a statement and all released at the end of it. That is simple and it was enough for every test program, but a very deeply nested expression could run out. A production compiler would track which registers are free.</p>
+    </section>
+
+    <section>
+      <h2>How work this low-level gets built</h2>
+      <p>Nobody writes a compiler in one go. It was built in four phases over a semester, and each phase had to leave everything before it still working. The chart starts at the second, the earliest I still have a copy of.</p>
+      <figure class="diagram" data-select>
+        <div class="scroll"><svg class="uml" width="720" height="206" viewBox="0 0 720 206" role="img" aria-labelledby="t-mc-growth"><title id="t-mc-growth">Size of the compiler source after each phase</title><defs><marker id="arrow-mc-growth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="uml-box cs" data-name="Phase 2"><rect x="170" y="20" width="298" height="40"/><text class="uml-name" x="182" y="45">1,117 lines</text></g><text class="uml-name" x="158" y="37" text-anchor="end">Phase 2</text><text class="uml-kind" x="158" y="55" text-anchor="end">Parser</text><g class="uml-box cs" data-name="Phase 3"><rect x="170" y="82" width="384" height="40"/><text class="uml-name" x="182" y="107">1,439 lines</text></g><text class="uml-name" x="158" y="99" text-anchor="end">Phase 3</text><text class="uml-kind" x="158" y="117" text-anchor="end">Semantic analysis</text><g class="uml-box cs" data-name="Phase 4"><rect x="170" y="144" width="520" height="40"/><text class="uml-name" x="182" y="169">1,946 lines</text></g><text class="uml-name" x="158" y="161" text-anchor="end">Phase 4</text><text class="uml-kind" x="158" y="179" text-anchor="end">Code generation</text></svg></div>
+        <figcaption>Lines of source after each phase.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>One stage at a time.</strong> The parser had to be right before semantic checks meant anything, and the checks had to be right before code generation could trust the tree.</li>
+        <li><strong>Look inside before moving on.</strong> The compiler can print its syntax tree and its symbol table on request. Reading those is how you find out what the earlier stage really produced, not what you assumed it did.</li>
+        <li><strong>Compare against known answers.</strong> Each phase came with sample programs and the exact output expected. The loop was: change something, run every sample, compare, and read the first difference.</li>
+        <li><strong>A new feature touches every stage.</strong> Adding the for loop meant a new keyword in the scanner, a new rule in the parser, a new kind of node in the tree and new instructions in the generator. A feature is only done when it works all the way through.</li>
+        <li><strong>The grammar pushes back.</strong> A rule that looks obvious can make the grammar ambiguous, and the parser generator refuses it. The for loop had to be written in a particular shape to avoid that.</li>
+        <li><strong>The simulator is the final judge.</strong> Generated assembly either runs and gives the right answer or it does not. Stepping through it one instruction at a time, watching the registers, is how the last bugs were found.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>A note on the rule</h2>
+      <p>The course does not allow students to post their work, and I have kept to that. I understand why: the assignments are reused, and published solutions would undermine them for the next class.</p>
+      <p>It does have a cost, though. A compiler is some of the most demanding low-level work in the degree, and it is the one project I cannot show. A description is allowed, so that is what this page is, but for students hoping to work close to the machine it means the strongest evidence stays out of sight. I would welcome a way for students to publish this kind of work after the course ends, even in a limited form.</p>
+    </section>
+
+    <section>
+      <h2>Who did what</h2>
+      <p>The project ran in four phases: scanner, parser, semantic analysis and code generation. The first three were pair work. My partner wrote most of the parser, and I wrote the semantic checks along with other parts of those phases.</p>
+      <p>My partner then left the course, so I built the whole fourth phase, the code generator, on my own.</p>
+      <script type="application/json" id="uml-data">{"classes": {"Source file": {"kind": "Input", "about": "A program written in mC, a small language that looks like C: integers, characters, arrays, functions, if, while and for.", "members": []}, "Scanner": {"kind": "Stage 1, written with Flex", "about": "Reads the text one character at a time and groups it into tokens: keywords, names, numbers, operators and punctuation. It recognises 32 kinds, and reports anything it cannot recognise.", "members": []}, "Parser": {"kind": "Stage 2, written with Bison", "about": "Checks that the tokens arrive in an order the language’s grammar allows, and builds a tree that records the program’s structure as it goes.", "members": []}, "Syntax tree": {"kind": "Data structure", "about": "The program as a tree. Each node records what it is, its children, and later its type and which scope it belongs to.", "members": ["33 kinds of node", "up to a fixed number of children", "type and scope filled in during checking"]}, "Symbol table": {"kind": "Data structure", "about": "Every name the program declares, with its type and whether it is a single value, an array or a function. Each scope has its own table, and the tables form a tree so a lookup can walk outward from the innermost scope.", "members": ["name, type, kind, array size", "parameter list for functions", "a hash table per scope"]}, "Semantic checks": {"kind": "Stage 3", "about": "Catches programs that are grammatical but meaningless: an undeclared variable, a name declared twice, the wrong type in an assignment, an array used wrongly, a call to a function that does not exist.", "members": []}, "Code generator": {"kind": "Stage 4", "about": "Walks the tree twice per function. The first pass finds every local variable and gives it a place on the stack. The second writes out MIPS instructions for each statement and expression.", "members": []}, "MIPS assembly": {"kind": "Output", "about": "A text file of MIPS instructions that the SPIM simulator can run.", "members": []}, "saved return address": {"kind": "Stack slot", "about": "Where the function goes back to when it finishes. Saved on entry so the function is free to call others.", "members": []}, "saved caller frame pointer": {"kind": "Stack slot", "about": "The caller’s own frame pointer, saved so it can be put back on the way out.", "members": []}, "first local variable": {"kind": "Stack slot", "about": "Each local variable gets a fixed distance from the frame pointer, worked out before any instructions are written.", "members": []}, "second local variable": {"kind": "Stack slot", "about": "Four bytes below the first.", "members": []}, "array element 0": {"kind": "Stack slot", "about": "An array takes one slot per element. Element k sits 4 times k bytes below element 0.", "members": []}, "array element 1": {"kind": "Stack slot", "about": "When the index is a constant, its position is worked out at compile time. When it is a variable, the generated code computes it while running.", "members": []}, "… rest of the frame": {"kind": "Stack space", "about": "The frame is sized once per function, from the variables found in the first pass.", "members": []}, "Phase 2": {"kind": "Parser", "about": "Scanner, grammar and a syntax tree that can be printed. Pair work; my partner wrote most of this phase.", "members": []}, "Phase 3": {"kind": "Semantic analysis", "about": "Adds the symbol table and the checks that use it. I wrote the semantic checks.", "members": []}, "Phase 4": {"kind": "Code generation", "about": "Adds the code generator and the for loop. I built this phase alone after my partner left the course.", "members": []}}, "engine": {}, "edges": [{"from": "Source file", "to": "Scanner", "label": "is read by"}, {"from": "Scanner", "to": "Parser", "label": "feeds tokens to"}, {"from": "Parser", "to": "Syntax tree", "label": "builds"}, {"from": "Parser", "to": "Symbol table", "label": "fills"}, {"from": "Parser", "to": "Semantic checks", "label": "hands over to"}, {"from": "Semantic checks", "to": "Symbol table", "label": "looks names up in"}, {"from": "Semantic checks", "to": "Code generator", "label": "hands over to"}, {"from": "Code generator", "to": "Syntax tree", "label": "walks"}, {"from": "Code generator", "to": "MIPS assembly", "label": "writes"}]}</script>
+      <p class="actions">
+        <a class="btn" href="index.html#projects">Back to projects</a>
+      </p>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Shelby Jenkins · shelby.ink</p></div>
+</footer>
+
+</body>
+</html>
