@@ -18,5 +18,4 @@
     grid.appendChild(f);
   });
   document.getElementById('gallery').hidden = false;
-  document.getElementById('nav-gallery').hidden = false;
 })();

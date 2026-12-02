@@ -1,8 +1,15 @@
 /* Scroll reactions, shared by every page.
    1. Ink underlines and button rows get the class "seen" the first time they scroll into view;
       the stylesheet does the drawing.
-   2. The navigation marks the section you are currently reading. */
+   2. The navigation marks the section you are currently reading.
+   3. The Projects menu closes when you pick something, click elsewhere or press Escape. */
 (function () {
+  var menu = document.querySelector('details.menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu-list a'))) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+
   var targets = document.querySelectorAll('h2, .stroke, .actions');
   if (!('IntersectionObserver' in window)) {
     [].forEach.call(targets, function (el) { el.classList.add('seen'); });
@@ -17,6 +24,9 @@
 
   var links = {};
   [].forEach.call(document.querySelectorAll('nav a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  [].forEach.call(document.querySelectorAll('nav [data-section]'), function (el) {     // one nav item can stand for several sections
+    el.getAttribute('data-section').split(' ').forEach(function (id) { links[id] = el; });
+  });
   var here = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var a = links[e.target.id];

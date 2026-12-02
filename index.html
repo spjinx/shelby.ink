@@ -32,11 +32,28 @@
     <a class="mark" href="#home">shelby<span>.ink</span></a>
     <nav aria-label="Sections">
       <a href="#work">What I do</a>
-      <a href="#projects">Projects</a>
-      <a href="#gallery" id="nav-gallery" hidden>3D work</a>
+      <details class="menu">
+        <summary data-section="projects creative">Projects</summary>
+        <div class="menu-list">
+          <p><a href="#projects">Computer science</a></p>
+          <ul>
+          <li><a href="castlemist.html">castlemist</a></li>
+          <li><a href="webrogue.html">WebRogue</a></li>
+          <li><a href="clearpath.html">ClearPath</a></li>
+          <li><a href="compiler.html">A compiler for mC</a></li>
+          <li><a href="os.html">Operating systems coursework</a></li>
+          </ul>
+          <p><a href="#creative">3D and creative work</a></p>
+          <ul>
+          <li><a href="#pizza-jam">Pizza Jam</a></li>
+          <li><a href="#avatar-tracking">Real-time avatar tracking</a></li>
+          </ul>
+        </div>
+      </details>
       <a href="#experience">Experience</a>
-      <a href="assets/Shelby-Jenkins-Resume.pdf">Résumé</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
+      <a class="resume" href="assets/Shelby-Jenkins-Resume.pdf">Résumé (PDF)</a>
     </nav>
   </div>
 </header>
@@ -108,7 +125,7 @@
 
   <section class="band" id="projects">
     <div class="wrap">
-      <h2>Projects</h2>
+      <h2>Computer science projects</h2>
       <div class="projects">
         <article class="project lead">
           <h3><a href="https://github.com/spjinx/castlemist">castlemist</a></h3>
@@ -154,19 +171,6 @@
           <p><a href="os.html">Read how they work</a></p>
         </article>
         <article class="project">
-          <h3>Pizza Jam</h3>
-          <p class="meta">Shoeless Mage Games · April 2024</p>
-          <p>A game jam entry built in Unity.</p>
-          <p><strong>My part:</strong> a custom PBR shader with a cross-stitch effect driven by distance-based light bounces, and the enemy characters, which I sculpted, modeled, textured and animated, including their locomotion.</p>
-          <p class="list">Unity, Shaders, 3D modeling, Animation</p>
-        </article>
-        <article class="project">
-          <h3>Real-time avatar tracking</h3>
-          <p class="meta">2023</p>
-          <p>Driving a 3D avatar in real time from webcam and infrared input, built without relying on existing pre-made tracking pipelines.</p>
-          <p class="list">3D, Real-time</p>
-        </article>
-        <article class="project">
           <h3>Data structures and assembly</h3>
           <p class="meta">Coursework</p>
           <p>My class work is public: <a href="https://github.com/spjinx/DataStructAlgo-PERSONALWORK">data structures and algorithms in C++</a> and <a href="https://github.com/spjinx/M32ASMMARS-PERSONALWORK">MIPS assembly written for the MARS simulator</a>.</p>
@@ -176,10 +180,29 @@
     </div>
   </section>
 
-  <section class="band" id="gallery" hidden>
+  <section class="band" id="creative">
     <div class="wrap">
-      <h2>3D work</h2>
-      <div class="gallery" id="gallery-grid"></div>
+      <h2>3D and creative work</h2>
+      <p class="intro">Modeling, texturing and real-time graphics. Some of it is paid work and some is for the love of it.</p>
+      <div class="projects">
+        <article class="project" id="pizza-jam">
+          <h3>Pizza Jam</h3>
+          <p class="meta">Shoeless Mage Games · April 2024</p>
+          <p>A game jam entry built in Unity.</p>
+          <p><strong>My part:</strong> a custom PBR shader with a cross-stitch effect driven by distance-based light bounces, and the enemy characters, which I sculpted, modeled, textured and animated, including their locomotion.</p>
+          <p class="list">Unity, Shaders, 3D modeling, Animation</p>
+        </article>
+        <article class="project" id="avatar-tracking">
+          <h3>Real-time avatar tracking</h3>
+          <p class="meta">2023</p>
+          <p>Driving a 3D avatar in real time from webcam and infrared input, built without relying on existing pre-made tracking pipelines.</p>
+          <p class="list">3D, Real-time</p>
+        </article>
+      </div>
+      <div id="gallery" hidden>
+        <h3 class="gap">Models and textures</h3>
+        <div class="gallery" id="gallery-grid"></div>
+      </div>
     </div>
   </section>
 
