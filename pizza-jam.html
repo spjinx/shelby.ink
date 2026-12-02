@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Jam · Shelby Jenkins</title>
+<meta name="description" content="An unfinished game jam project about ghosts: a ghost enemy, a crosshatch shader and a fog of war effect.">
+<meta property="og:title" content="Pizza Jam">
+<meta property="og:description" content="An unfinished game jam project about ghosts: a ghost enemy, a crosshatch shader and a fog of war effect.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shelby.ink/pizza-jam.html">
+<link rel="canonical" href="https://shelby.ink/pizza-jam.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M5 21c6-9 15-12 23-10-7 2-12 6-15 13-2-3-5-4-8-3z' fill='%23e9eef7'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%237ea8ff'/%3E%3C/svg%3E">
+<script>document.documentElement.className = "js";</script>
+<script defer src="js/reveal.js" onerror="document.documentElement.className=''"></script>
+<script defer src="js/header-ink.js"></script>
+<script defer src="js/gallery.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true"><filter id="rough" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.9 0 0 0 1.42" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html">shelby<span>.ink</span></a>
+    <nav aria-label="Site">
+      <details class="menu">
+        <summary data-section="projects creative">Projects</summary>
+        <div class="menu-list">
+          <p><a href="index.html#projects">Computer science</a></p>
+          <ul>
+          <li><a href="castlemist.html">castlemist</a></li>
+          <li><a href="webrogue.html">WebRogue</a></li>
+          <li><a href="clearpath.html">ClearPath</a></li>
+          <li><a href="compiler.html">A compiler for mC</a></li>
+          <li><a href="os.html">Operating systems coursework</a></li>
+          </ul>
+          <p><a href="index.html#creative">3D and creative work</a></p>
+          <ul>
+          <li><a href="talons.html">Talon gauntlets</a></li>
+          <li><a href="pizza-jam.html" aria-current="page">Pizza Jam</a></li>
+          </ul>
+        </div>
+      </details>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="resume" href="assets/Shelby-Jenkins-Resume.pdf">Résumé (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="head">
+    <h1>Pizza Jam</h1>
+    <span class="stroke" aria-hidden="true"></span>
+    <p class="lede">An unfinished game jam project about ghosts: cartoony, low-poly, and still a little spooky.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Shader programming and 3D art</dd></div>
+      <div><dt>Studio</dt><dd>Shoeless Mage Games</dd></div>
+      <div><dt>Built with</dt><dd>Unity</dd></div>
+      <div><dt>When</dt><dd>April 2024</dd></div>
+    </dl>
+  </div>
+
+  <article>
+
+    <section>
+      <h2>Gallery</h2>
+      <div class="viewer" aria-label="Pizza Jam gallery">
+        <figure>
+          <video controls muted loop playsinline preload="none" width="1280" height="882" poster="assets/work/pizza-ghost-poster.webp" aria-label="The ghost enemy and its animations">
+            <source src="assets/work/pizza-ghost.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>The ghost enemy.</strong> Its face is an image, and its animations are previewed below it.</figcaption>
+        </figure>
+        <figure>
+          <video controls muted loop playsinline preload="none" width="1130" height="574" poster="assets/work/pizza-shader-poster.webp" aria-label="The crosshatch shader in a dark room">
+            <source src="assets/work/pizza-shader.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>The crosshatch shader.</strong> Game view on the left, editor view on the right.</figcaption>
+        </figure>
+        <figure>
+          <video controls muted loop playsinline preload="none" width="1280" height="738" poster="assets/work/pizza-fog-poster.webp" aria-label="The fog of war following the player">
+            <source src="assets/work/pizza-fog.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Fog of war.</strong> The fog follows the player through the level.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>The look we were after</h2>
+      <p>The theme that year was ghosts. We aimed for something extremely cartoony and low-poly that could still be spooky. The project was not finished, so what is here is the work I completed for it.</p>
+    </section>
+
+    <section>
+      <h2>The ghost enemy</h2>
+      <p>I made the ghost enemy. Its face is an image and not modeled geometry, and that was deliberate: the plan was for the face to change and shift as players dealt damage to it.</p>
+      <p>The animations are very much beginner work. I sculpted, modeled, textured and animated it myself, including how it moves around.</p>
+    </section>
+
+    <section>
+      <h2>The crosshatch shader</h2>
+      <p>I wrote a custom shader that draws surfaces with a crosshatch pattern. It ties in with the fog of war so that dark corners actually read as dark, and it obscures objects on the ground around the player.</p>
+    </section>
+
+    <section>
+      <h2>Fog of war</h2>
+      <p>The fog is a large plane laid across the map that follows the player, with some parallax movement so it travels with them instead of sliding flat over the floor. The plane scales with how complex the map is, growing as players go further.</p>
+      <p class="actions">
+        <a class="btn" href="index.html#creative">Back to 3D and creative work</a>
+      </p>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Shelby Jenkins · shelby.ink</p></div>
+</footer>
+
+</body>
+</html>

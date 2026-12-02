@@ -126,10 +126,29 @@ h2::after { content: ""; display: block; width: 4.5rem; height: .4rem; margin-to
 .project h3 a { color: var(--foreground); }
 .project h3 a:hover { color: var(--accent); }
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--space-3); }
-.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.gallery figcaption { margin-top: var(--space-1); }
-.gallery strong { color: var(--foreground); }
+/* Framed gallery (js/gallery.js). Without scripts the items stack inside the border.
+   With scripts (.live) the frame is one fixed size: the current item on the left, and the
+   edge of the next one on the right, darkened and blurred. Items slide sideways in a loop. */
+.viewer { display: grid; gap: var(--space-2); max-width: 60rem; padding: var(--space-2); border: 1px solid var(--muted); }
+.viewer figure { display: grid; gap: var(--space-1); }
+.viewer img, .viewer video { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; background: var(--background); }
+.viewer figcaption strong, .viewer-caption strong { color: var(--foreground); }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.viewer-count, .viewer-caption { font-size: var(--text-s); color: var(--muted); }
+.viewer:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.viewer.live .viewer-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.viewer.live figure { position: absolute; top: 0; left: 0; width: 86%; height: 100%; display: block; transition: transform .6s ease, filter .6s ease; }
+.viewer.live figure.jump { transition: none; }
+.viewer.live figcaption { display: none; }
+.viewer.live img, .viewer.live video { width: 100%; height: 100%; max-height: none; }
+.viewer.live figure[data-pos="current"] { transform: translateX(0); }
+.viewer.live figure[data-pos="peek"] { transform: translateX(103.5%); filter: brightness(.55) blur(2.5px); cursor: pointer; }
+.viewer.live figure[data-pos="peek"] > * { pointer-events: none; }
+.viewer.live figure[data-pos="wait"] { transform: translateX(125%); filter: brightness(.55) blur(2.5px); }
+.viewer.live figure[data-pos="gone"] { transform: translateX(-112%); }
+.viewer-caption { min-height: 3.2em; }
+@media (prefers-reduced-motion: reduce) { .viewer.live figure { transition: none; } }
 
 .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4) var(--space-5); }
 .edu > div { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }

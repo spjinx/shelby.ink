@@ -45,8 +45,8 @@
           </ul>
           <p><a href="#creative">3D and creative work</a></p>
           <ul>
-          <li><a href="#pizza-jam">Pizza Jam</a></li>
-          <li><a href="#avatar-tracking">Real-time avatar tracking</a></li>
+          <li><a href="talons.html">Talon gauntlets</a></li>
+          <li><a href="pizza-jam.html">Pizza Jam</a></li>
           </ul>
         </div>
       </details>
@@ -185,23 +185,20 @@
       <h2>3D and creative work</h2>
       <p class="intro">Modeling, texturing and real-time graphics. Some of it is paid work and some is for the love of it.</p>
       <div class="projects">
-        <article class="project" id="pizza-jam">
-          <h3>Pizza Jam</h3>
-          <p class="meta">Shoeless Mage Games · April 2024</p>
-          <p>A game jam entry built in Unity.</p>
-          <p><strong>My part:</strong> a custom PBR shader with a cross-stitch effect driven by distance-based light bounces, and the enemy characters, which I sculpted, modeled, textured and animated, including their locomotion.</p>
-          <p class="list">Unity, Shaders, 3D modeling, Animation</p>
+        <article class="project">
+          <h3><a href="talons.html">Talon gauntlets</a></h3>
+          <p>Talons I modeled and textured by hand for my avatar, with a gallery of the topology and the model in motion.</p>
+          <p><a href="talons.html">Open the gallery</a></p>
+        </article>
+        <article class="project">
+          <h3><a href="pizza-jam.html">Pizza Jam</a></h3>
+          <p>An unfinished game jam project about ghosts for Shoeless Mage Games: a ghost enemy, a crosshatch shader and a fog of war effect.</p>
+          <p><a href="pizza-jam.html">Open the gallery</a></p>
         </article>
         <article class="project" id="avatar-tracking">
           <h3>Real-time avatar tracking</h3>
-          <p class="meta">2023</p>
           <p>Driving a 3D avatar in real time from webcam and infrared input, built without relying on existing pre-made tracking pipelines.</p>
-          <p class="list">3D, Real-time</p>
         </article>
-      </div>
-      <div id="gallery" hidden>
-        <h3 class="gap">Models and textures</h3>
-        <div class="gallery" id="gallery-grid"></div>
       </div>
     </div>
   </section>
@@ -303,10 +300,10 @@
 </footer>
 
 <script>
-/* Extras load only after the page itself has finished: the gallery, then the flower video. */
+/* Extras load only after the page itself has finished: the flower video. */
 addEventListener('load', function () {
   (window.requestIdleCallback || setTimeout)(function () {
-    ['assets/work/work.js', 'js/gallery.js', 'js/backdrop.js'].forEach(function (src) {
+    ['js/backdrop.js'].forEach(function (src) {
       var s = document.createElement('script');
       s.src = src; s.async = false;
       document.body.appendChild(s);
