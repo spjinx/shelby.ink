@@ -12,10 +12,12 @@
 <link rel="canonical" href="https://shelby.ink/os.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M5 21c6-9 15-12 23-10-7 2-12 6-15 13-2-3-5-4-8-3z' fill='%23e9eef7'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%237ea8ff'/%3E%3C/svg%3E">
 <script>document.documentElement.className = "js";</script>
-<script defer src="js/reveal.js" onerror="document.documentElement.className=''"></script>
-<script defer src="js/header-ink.js"></script>
-<script defer src="js/uml.js"></script>
-<link rel="stylesheet" href="css/style.css">
+<script defer src="js/reveal.js?v=5" onerror="document.documentElement.className=''"></script>
+<script defer src="js/header-ink.js?v=5"></script>
+<script defer src="js/mark-ink.js?v=5"></script>
+<script defer src="js/cursor-ink.js?v=5"></script>
+<script defer src="js/uml.js?v=5"></script>
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body class="case">
 
@@ -65,7 +67,7 @@
       <div><dt>Course</dt><dd>Operating Systems, Texas State University</dd></div>
       <div><dt>Built with</dt><dd>C, C++, POSIX threads, Linux</dd></div>
       <div><dt>When</dt><dd>Spring and summer 2026</dd></div>
-      <div><dt>Source</dt><dd>Kept private</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/spjinx/os-coursework">github.com/spjinx/os-coursework</a></dd></div>
     </dl>
   </div>
 
@@ -128,6 +130,7 @@
       </ul>
       <script type="application/json" id="uml-data">{"classes": {"Arrives": {"kind": "Event", "about": "Ten thousand processes arrive at random times, each needing a random amount of work and carrying a priority.", "members": []}, "Ready queue": {"kind": "Queue", "about": "Processes waiting for the processor, served in order.", "members": []}, "On the processor": {"kind": "State", "about": "The process runs for its time slice, or until it finishes, whichever is sooner. The slice is worked out fresh each time from its priority and how long it has already run.", "members": []}, "Finished": {"kind": "Event", "about": "The simulator records when it finished, how long it took end to end, and how many times it was interrupted.", "members": []}, "Player 1": {"kind": "Thread", "about": "Each player is its own thread, running at the same time as the others.", "members": []}, "Player 2": {"kind": "Thread", "about": "Each player is its own thread, running at the same time as the others.", "members": []}, "Player N": {"kind": "Thread", "about": "The number of players is chosen when the program starts, up to twenty.", "members": []}, "Game lock": {"kind": "Mutex", "about": "Only the thread holding it may touch the deck, the hands or whose turn it is.", "members": []}, "Chip bag lock": {"kind": "Mutex", "about": "A separate lock for the shared bag of chips, so eating chips never blocks the card game.", "members": []}, "Deck, hands, whose turn": {"kind": "Shared data", "about": "The deck is a circular buffer. All of this is only ever read or changed while holding the game lock.", "members": []}, "Chips left": {"kind": "Shared data", "about": "Only changed while holding the chip bag lock, so the count before, the eating and the count after always print together and agree.", "members": []}, "Turn signal": {"kind": "Condition variable", "about": "A player whose turn it is not goes to sleep instead of spinning. When the turn changes, the waiting players are woken to check again.", "members": []}, "Round barriers": {"kind": "Barrier", "about": "Holds every thread at the start of a round until all are ready, and again at the end before results print.", "members": []}, "Optimal": {"kind": "Strategy", "about": "Evicts the page that will not be needed for the longest time. It needs to know the future, so no real system can use it, but it is the best possible and the yardstick for the rest.", "members": []}, "Least recently used": {"kind": "Strategy", "about": "Evicts the page that has gone longest without being used. It only looks backward, so a real system can do it.", "members": []}}, "engine": {}, "edges": [{"from": "Arrives", "to": "Ready queue", "label": "joins"}, {"from": "Ready queue", "to": "On the processor", "label": "is dispatched to"}, {"from": "On the processor", "to": "Ready queue", "label": "returns to, when its slice ends"}, {"from": "On the processor", "to": "Finished", "label": "becomes"}, {"from": "Player 1", "to": "Game lock", "label": "takes"}, {"from": "Player 2", "to": "Game lock", "label": "takes"}, {"from": "Player N", "to": "Game lock", "label": "takes"}, {"from": "Player 1", "to": "Chip bag lock", "label": "takes"}, {"from": "Player 2", "to": "Chip bag lock", "label": "takes"}, {"from": "Player N", "to": "Chip bag lock", "label": "takes"}, {"from": "Game lock", "to": "Deck, hands, whose turn", "label": "guards"}, {"from": "Chip bag lock", "to": "Chips left", "label": "guards"}, {"from": "Turn signal", "to": "Game lock", "label": "works with"}]}</script>
       <p class="actions">
+        <a class="btn" href="https://github.com/spjinx/os-coursework">Code on GitHub</a>
         <a class="btn" href="index.html#projects">Back to projects</a>
       </p>
     </section>
