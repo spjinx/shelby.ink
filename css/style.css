@@ -172,6 +172,18 @@ footer .wrap { padding-block: var(--space-4); }
 .uml marker.uml-hollow path { fill: var(--background); stroke: var(--muted); stroke-width: 1.2; }
 .uml-end { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 
+.uml-edge.faint { opacity: .3; stroke-width: 1; }
+.uml.has-selection .uml-edge.faint.on { opacity: 1; stroke-width: 1.8; }
+.git-line { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: .55; }
+.uml-pick { cursor: pointer; stroke: var(--background); stroke-width: 1; }
+.uml-pick.me { fill: var(--accent); }
+.uml-pick.a1 { fill: var(--foreground); }
+.uml-pick.a2 { fill: var(--muted); }
+.uml-pick.a3 { fill: var(--background); stroke: var(--foreground); stroke-width: 1.4; }
+.uml-pick.a4 { fill: var(--background); stroke: var(--muted); stroke-width: 1.4; }
+.uml-pick.on { stroke: var(--foreground); stroke-width: 3; }
+.uml marker[id^="dia"] path { fill: var(--muted); }
+
 .diagram.live .scroll { overflow: hidden; }
 .diagram.live .uml { width: 100%; height: auto; max-height: 80vh; cursor: grab; touch-action: pan-y; }
 .diagram.live.zoomed .uml { touch-action: none; }
