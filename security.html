@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer security · Shelby Jenkins</title>
+<meta name="description" content="A research paper on social engineering in virtual worlds, with labs in network analysis, code review and cryptography.">
+<meta property="og:title" content="Computer security">
+<meta property="og:description" content="A research paper on social engineering in virtual worlds, with labs in network analysis, code review and cryptography.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shelby.ink/security.html">
+<link rel="canonical" href="https://shelby.ink/security.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M5 21c6-9 15-12 23-10-7 2-12 6-15 13-2-3-5-4-8-3z' fill='%23e9eef7'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%237ea8ff'/%3E%3C/svg%3E">
+<script>document.documentElement.className = "js";</script>
+<script defer src="js/reveal.js" onerror="document.documentElement.className=''"></script>
+<script defer src="js/header-ink.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true"><filter id="rough" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.9 0 0 0 1.42" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html">shelby<span>.ink</span></a>
+    <nav aria-label="Site">
+      <details class="menu">
+        <summary data-section="projects creative">Projects</summary>
+        <div class="menu-list">
+          <p><a href="index.html#projects">Computer science</a></p>
+          <ul>
+          <li><a href="castlemist.html">castlemist</a></li>
+          <li><a href="webrogue.html">WebRogue</a></li>
+          <li><a href="clearpath.html">ClearPath</a></li>
+          <li><a href="compiler.html">A compiler for mC</a></li>
+          <li><a href="alu.html">An ALU in Verilog</a></li>
+          <li><a href="os.html">Operating systems coursework</a></li>
+          <li><a href="security.html" aria-current="page">Computer security</a></li>
+          </ul>
+          <p><a href="index.html#creative">3D and creative work</a></p>
+          <ul>
+          <li><a href="talons.html">Talon gauntlets</a></li>
+          <li><a href="pizza-jam.html">Pizza Jam</a></li>
+          </ul>
+        </div>
+      </details>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="resume" href="assets/Shelby-Jenkins-Resume.pdf">Résumé (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="head">
+    <h1>Computer security</h1>
+    <span class="stroke" aria-hidden="true"></span>
+    <p class="lede">A research paper on social engineering in virtual worlds, and the hands-on work around it.</p>
+    <dl class="facts">
+      <div><dt>Course</dt><dd>Computer Security, Texas State University</dd></div>
+      <div><dt>My work</dt><dd>Research paper, labs and attack exercises</dd></div>
+      <div><dt>When</dt><dd>Spring 2025</dd></div>
+    </dl>
+  </div>
+
+  <article>
+
+    <section>
+      <h2>The research paper</h2>
+      <p>My paper was titled Research on Social Engineering in Metaverse Spaces for Cybersecurity. Social engineering is attacking the person instead of the machine: tricking someone into handing over access. I chose it because it sits exactly where my two degrees meet, and because I spend real time in virtual worlds.</p>
+      <p>It is a review of current research. I built it up over the semester from a proposal, through three interim drafts, to a concluding report.</p>
+    </section>
+
+    <section>
+      <h2>What I argued</h2>
+      <h3>People are the way in</h3>
+      <p>These attacks work through psychology, not clever code. They lean on habits of mind: trusting authority, acting fast under pressure, going along with a group. That is why strong technical defenses still get bypassed, and why I argued the problem has to be treated as human behavior and not only as engineering.</p>
+      <h3>Virtual worlds raise the stakes</h3>
+      <p>In an immersive space the usual warning signs are missing or can be faked. An attacker can appear as a colleague’s avatar standing next to you, with a cloned voice that seems to come from the right place in the room. The research I reviewed included a lab exercise on Roblox and Decentraland in which a single clicked link let attackers take credentials and control the victim’s machine.</p>
+      <h3>Attacks are becoming personal</h3>
+      <p>Mass-mailed scams are giving way to messages written for one target, built from what people share publicly, and to deepfaked voices and faces that mimic someone the victim trusts.</p>
+      <h3>Defenses have to combine both sides</h3>
+      <ul>
+        <li><strong>Design that slows people down.</strong> Small prompts built into the interface that make someone pause before following a link or sharing something sensitive.</li>
+        <li><strong>Training that keeps changing.</strong> One-off workshops do not hold. Practice has to be regular and realistic, and in a virtual world it can be built into the world itself.</li>
+        <li><strong>Machine learning as a second line.</strong> Systems that learn what normal looks like, such as how a known user’s avatar moves and sounds, and step in when something does not match. The paper also covers the limits: cost, false alarms, and the need for good data.</li>
+        <li><strong>Trust nothing by default.</strong> Treat every request as unverified, and have platforms vet links in chat and voice.</li>
+      </ul>
+      <p>My conclusion was that social engineering should be designed against from the start of a platform, the same way technical security is, and not patched in afterwards.</p>
+    </section>
+
+    <section>
+      <h2>Hands-on work in the same course</h2>
+      <p>This was not a class about reading. Our professor ran a honeypot, a website set up to be attacked, and we were turned loose on it. We broke into a website, wrote our own malware, and reverse engineered software to find out what it did. All of it happened inside that sanctioned environment, which is the only reason it could be taught properly.</p>
+      <p>The written assignments covered the ground underneath that work:</p>
+      <ul>
+        <li><strong>Reading network traffic.</strong> Captured and inspected web requests with Wireshark, layer by layer, and reconstructed what a user had browsed from a saved capture. Scanned my own machine with Zenmap.</li>
+        <li><strong>How numbers break.</strong> Worked through 32-bit integer overflow by hand, the kind of arithmetic slip that turns into a security bug.</li>
+        <li><strong>Reviewing code for flaws.</strong> Found and exploited SQL injection in sample Java code, and explained how to fix it.</li>
+        <li><strong>Web scripts, denial of service and file integrity.</strong> Untangled an obfuscated script, reasoned about attacks that exhaust a server, and used file hashes to detect tampering.</li>
+        <li><strong>Breaking a cipher.</strong> Wrote a program that cracks a Caesar cipher by letter frequency, then worked with large-number multiplication and factoring, the arithmetic behind modern encryption.</li>
+        <li><strong>Judging a detector.</strong> Calculated how often an intrusion detection system is right when it raises an alarm, and why a detector that sounds accurate can still be wrong half the time when real attacks are rare.</li>
+      </ul>
+      <p class="note">The graded answers are not published.</p>
+    </section>
+
+    <section>
+      <h2>Why it matters to me</h2>
+      <p>I thought it was an extremely valuable class. Attacking a real target, even a deliberately weak one, teaches things a lecture cannot: how small a mistake has to be before it becomes a way in.</p>
+      <p>This course is why I am studying for Security+ and looking at graduate work in cybersecurity or digital forensics. It also changed how I think about the service desk: most of what reaches a help desk is a person and a problem, and the security of a system depends on how that conversation goes.</p>
+      <p class="actions">
+        <a class="btn" href="index.html#projects">Back to projects</a>
+      </p>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Shelby Jenkins · shelby.ink</p></div>
+</footer>
+
+</body>
+</html>

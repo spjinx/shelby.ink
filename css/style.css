@@ -126,6 +126,24 @@ h2::after { content: ""; display: block; width: 4.5rem; height: .4rem; margin-to
 .project h3 a { color: var(--foreground); }
 .project h3 a:hover { color: var(--accent); }
 
+/* Tables on case-study pages: rules between rows only */
+.case table { border-collapse: collapse; width: 100%; max-width: 44rem; font-size: var(--text-s); }
+.case th, .case td { text-align: left; padding: .45rem var(--space-2) .45rem 0; border-bottom: 1px solid var(--muted); }
+.case th { font-weight: 700; }
+.case .scroll { overflow-x: auto; }
+
+/* Live git graph (js/gitlive.js): newly fetched dots, the branch menu and that branch's latest commits */
+.uml-pick.ring { stroke: var(--foreground); stroke-width: 2.2; }
+.branch-view { display: grid; gap: var(--space-2); max-width: 66ch; }
+.branch-view label { font-size: var(--text-s); color: var(--muted); }
+.branch-pick { font: inherit; font-size: var(--text-s); color: var(--foreground); background: var(--background); border: 1.5px solid var(--accent); padding: .25rem .5rem; }
+.branch-pick:hover { border-color: var(--foreground); }
+/* commit list: a date on the left, the commit on the right, like the Experience list */
+.commit-list { display: grid; gap: var(--space-2); max-width: 66ch; }
+.commit-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-1) var(--space-2); }
+.commit-list .when { padding-top: .15rem; }
+@media (max-width: 760px) { .commit-list li { grid-template-columns: 1fr; gap: 0; } }
+
 /* Framed gallery (js/gallery.js). Without scripts the items stack inside the border.
    With scripts (.live) the frame is one fixed size: the current item on the left, and the
    edge of the next one on the right, darkened and blurred. Items slide sideways in a loop. */

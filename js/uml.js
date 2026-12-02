@@ -5,6 +5,7 @@
        and a panel describes it, what it inherits from and its links;
      - a commit in a git graph (.uml-pick): the panel shows its date, author and message.
    A figure with data-window="1100" is wider than the page and starts showing that much of itself.
+   js/gitlive.js may add commit dots later; it announces the new width with a "uml-resize" event.
    The facts come from the JSON block the page carries (#uml-data), so this file holds no content. */
 (function () {
   var source = document.getElementById('uml-data');
@@ -101,6 +102,11 @@
       svg.addEventListener(type, function () { drag = null; svg.classList.remove('dragging'); });
     });
     apply();
+    svg.addEventListener('uml-resize', function (e) {      // js/gitlive.js added dots: the picture is wider now
+      W = e.detail.width;
+      if (e.detail.showEnd) view.x = W;                    // show the newest end; apply() keeps it in range
+      apply();
+    });
 
     // ---- selecting something
     if (!fig.hasAttribute('data-select')) return;
@@ -156,13 +162,13 @@
         if (e.key === 'Escape') show(null);
       });
     });
-    picks.forEach(function (dot) {                       // commits: date | author | message
-      dot.addEventListener('click', function () {
-        if (moved) return;
-        picks.forEach(function (d) { d.classList.toggle('on', d === dot); });
-        var p = dot.getAttribute('data-info').split('|');
-        say('Commit ' + dot.getAttribute('data-name'), [['Date', p[0]], ['Author', p[1]], ['Message', p.slice(2).join('|')]]);
-      });
+    svg.addEventListener('click', function (e) {          // commits, including dots added later: date | author | message
+      var dot = e.target.closest ? e.target.closest('.uml-pick') : null;
+      if (!dot || moved) return;
+      [].forEach.call(svg.querySelectorAll('.uml-pick.on'), function (d) { d.classList.remove('on'); });
+      dot.classList.add('on');
+      var p = dot.getAttribute('data-info').split('|');
+      say('Commit ' + dot.getAttribute('data-name'), [['Date', p[0]], ['Author', p[1]], ['Message', p.slice(2).join('|')]]);
     });
     if (boxes.length) show(null); else say(null);
   });

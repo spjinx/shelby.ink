@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An ALU in Verilog · Shelby Jenkins</title>
+<meta name="description" content="An arithmetic logic unit in Verilog, built from single gates up to a 4-bit design and a version of any width, and tested against every possible input.">
+<meta property="og:title" content="An ALU in Verilog">
+<meta property="og:description" content="An arithmetic logic unit in Verilog, built from single gates up to a 4-bit design and a version of any width, and tested against every possible input.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shelby.ink/alu.html">
+<link rel="canonical" href="https://shelby.ink/alu.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M5 21c6-9 15-12 23-10-7 2-12 6-15 13-2-3-5-4-8-3z' fill='%23e9eef7'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%237ea8ff'/%3E%3C/svg%3E">
+<script>document.documentElement.className = "js";</script>
+<script defer src="js/reveal.js" onerror="document.documentElement.className=''"></script>
+<script defer src="js/header-ink.js"></script>
+<script defer src="js/uml.js"></script>
+<script defer src="js/gitlive.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true"><filter id="rough" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.9 0 0 0 1.42" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html">shelby<span>.ink</span></a>
+    <nav aria-label="Site">
+      <details class="menu">
+        <summary data-section="projects creative">Projects</summary>
+        <div class="menu-list">
+          <p><a href="index.html#projects">Computer science</a></p>
+          <ul>
+          <li><a href="castlemist.html">castlemist</a></li>
+          <li><a href="webrogue.html">WebRogue</a></li>
+          <li><a href="clearpath.html">ClearPath</a></li>
+          <li><a href="compiler.html">A compiler for mC</a></li>
+          <li><a href="alu.html" aria-current="page">An ALU in Verilog</a></li>
+          <li><a href="os.html">Operating systems coursework</a></li>
+          <li><a href="security.html">Computer security</a></li>
+          </ul>
+          <p><a href="index.html#creative">3D and creative work</a></p>
+          <ul>
+          <li><a href="talons.html">Talon gauntlets</a></li>
+          <li><a href="pizza-jam.html">Pizza Jam</a></li>
+          </ul>
+        </div>
+      </details>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="resume" href="assets/Shelby-Jenkins-Resume.pdf">Résumé (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="head">
+    <h1>An ALU in Verilog</h1>
+    <span class="stroke" aria-hidden="true"></span>
+    <p class="lede">The part of a processor that does the arithmetic, built from single logic gates upward and tested against every input it can receive.</p>
+    <dl class="facts">
+      <div><dt>Course</dt><dd>Computer Architecture, Texas State University</dd></div>
+      <div><dt>Built with</dt><dd>Verilog, Icarus Verilog, GTKWave</dd></div>
+      <div><dt>When</dt><dd>July 2025</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/spjinx/alu-verilog">github.com/spjinx/alu-verilog</a></dd></div>
+    </dl>
+  </div>
+
+  <article>
+
+    <section>
+      <h2>What it is</h2>
+      <p>An arithmetic logic unit, or ALU, is the block inside a processor that actually computes. You give it two numbers and a code saying what to do with them, and it returns the answer. This one handles twelve operations, from simple logic to multiplication and division.</p>
+      <p>It is written in Verilog, a language for describing hardware. You do not write steps to run; you describe wires and the logic between them, and a simulator shows how the signals behave over time.</p>
+    </section>
+
+    <section>
+      <h2>Built in three steps</h2>
+      <p>The project was handed in as three steps, each with its own report, and each step reused what came before.</p>
+      <figure class="diagram" data-select>
+        <div class="scroll"><svg class="uml" width="950" height="100" viewBox="0 0 950 100" role="img" aria-labelledby="t-alu-steps"><title id="t-alu-steps">The three steps of the project, and the any-width version</title><defs><marker id="arrow-alu-steps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="uml-box cs" data-name="Step 1: gates"><rect x="15" y="20" width="200" height="60"/><text class="uml-name" x="25" y="44">Step 1: gates</text><text class="uml-kind" x="25" y="64">NAND, NOR, NOT, shift</text></g><path class="uml-edge" data-from="Step 1: gates" data-to="Step 2: 4-bit modules" d="M215 50 L255 50" marker-end="url(#arrow-alu-steps)"/><g class="uml-box cs" data-name="Step 2: 4-bit modules"><rect x="255" y="20" width="200" height="60"/><text class="uml-name" x="265" y="44">Step 2: 4-bit modules</text><text class="uml-kind" x="265" y="64">logic and arithmetic</text></g><path class="uml-edge" data-from="Step 2: 4-bit modules" data-to="Step 3: the ALU" d="M455 50 L495 50" marker-end="url(#arrow-alu-steps)"/><g class="uml-box cs" data-name="Step 3: the ALU"><rect x="495" y="20" width="200" height="60"/><text class="uml-name" x="505" y="44">Step 3: the ALU</text><text class="uml-kind" x="505" y="64">one control input</text></g><path class="uml-edge" data-from="Step 3: the ALU" data-to="Any width" d="M695 50 L735 50" marker-end="url(#arrow-alu-steps)"/><g class="uml-box gd" data-name="Any width"><rect x="735" y="20" width="200" height="60"/><text class="uml-name" x="745" y="44">Any width</text><text class="uml-kind" x="745" y="64">width as a parameter</text></g></svg></div>
+        <figcaption>The three steps, and the any-width version that followed. Select one for detail.</figcaption>
+      </figure>
+      <p>Starting with single gates was about learning the tools as much as the logic: how to write a module, how to write a testbench that feeds it inputs, and how to read the resulting waveform. By the last step those same habits were being applied to a circuit with thousands of input combinations.</p>
+    </section>
+
+    <section>
+      <h2>Inside the ALU</h2>
+      <p>The design is simple to state. Every operation is its own module. All of them receive the inputs and all of them compute an answer, every time. A selector then reads the control code and lets one answer out.</p>
+      <figure class="diagram" data-select>
+        <div class="scroll"><svg class="uml" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t-alu-block"><title id="t-alu-block">Block diagram of the ALU: inputs go to every module, and the control code selects which result comes out</title><defs><marker id="arrow-alu-block" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="uml-box engine" data-name="Inputs"><rect x="15" y="110" width="150" height="70"/><text class="uml-name" x="25" y="134">Inputs</text><text class="uml-kind" x="25" y="154">a, b, carry in</text></g><g class="uml-box cs" data-name="AND"><rect x="235" y="30" width="112" height="56"/><text class="uml-name" x="245" y="53">AND</text><text class="uml-kind" x="245" y="73">control 0</text></g><g class="uml-box cs" data-name="NAND"><rect x="363" y="30" width="112" height="56"/><text class="uml-name" x="373" y="53">NAND</text><text class="uml-kind" x="373" y="73">control 1</text></g><g class="uml-box cs" data-name="OR"><rect x="491" y="30" width="112" height="56"/><text class="uml-name" x="501" y="53">OR</text><text class="uml-kind" x="501" y="73">control 2</text></g><g class="uml-box cs" data-name="NOR"><rect x="619" y="30" width="112" height="56"/><text class="uml-name" x="629" y="53">NOR</text><text class="uml-kind" x="629" y="73">control 3</text></g><g class="uml-box cs" data-name="XOR"><rect x="235" y="110" width="112" height="56"/><text class="uml-name" x="245" y="133">XOR</text><text class="uml-kind" x="245" y="153">control 4</text></g><g class="uml-box cs" data-name="XNOR"><rect x="363" y="110" width="112" height="56"/><text class="uml-name" x="373" y="133">XNOR</text><text class="uml-kind" x="373" y="153">control 5</text></g><g class="uml-box cs" data-name="NOT"><rect x="491" y="110" width="112" height="56"/><text class="uml-name" x="501" y="133">NOT</text><text class="uml-kind" x="501" y="153">control 6</text></g><g class="uml-box cs" data-name="Shift"><rect x="619" y="110" width="112" height="56"/><text class="uml-name" x="629" y="133">Shift</text><text class="uml-kind" x="629" y="153">control 7</text></g><g class="uml-box cs" data-name="Add"><rect x="235" y="190" width="112" height="56"/><text class="uml-name" x="245" y="213">Add</text><text class="uml-kind" x="245" y="233">control 8</text></g><g class="uml-box cs" data-name="Subtract"><rect x="363" y="190" width="112" height="56"/><text class="uml-name" x="373" y="213">Subtract</text><text class="uml-kind" x="373" y="233">control 9</text></g><g class="uml-box cs" data-name="Multiply"><rect x="491" y="190" width="112" height="56"/><text class="uml-name" x="501" y="213">Multiply</text><text class="uml-kind" x="501" y="233">control A</text></g><g class="uml-box cs" data-name="Divide"><rect x="619" y="190" width="112" height="56"/><text class="uml-name" x="629" y="213">Divide</text><text class="uml-kind" x="629" y="233">control B</text></g><g class="uml-box gd" data-name="Selector"><rect x="815" y="110" width="150" height="70"/><text class="uml-name" x="825" y="134">Selector</text><text class="uml-kind" x="825" y="154">picks one by control</text></g><g class="uml-box engine" data-name="Outputs"><rect x="1035" y="110" width="150" height="70"/><text class="uml-name" x="1045" y="134">Outputs</text><text class="uml-kind" x="1045" y="154">x, y, invalid</text></g><g class="uml-box engine" data-name="Control code"><rect x="815" y="235" width="150" height="46"/><text class="uml-name" x="825" y="263">Control code</text></g><path class="uml-edge" data-from="Inputs" data-to="Selector" d="M165 145 L227 145" marker-end="url(#arrow-alu-block)"/><text class="uml-label" data-from="Inputs" data-to="Selector" x="196" y="137" text-anchor="middle">to every module</text><rect x="227" y="20" width="520" height="238" fill="none" stroke-dasharray="3 5" class="uml-edge"/><path class="uml-edge" data-from="Inputs" data-to="Selector" d="M747 145 L815 145" marker-end="url(#arrow-alu-block)"/><text class="uml-label" data-from="Inputs" data-to="Selector" x="781" y="137" text-anchor="middle">all results</text><path class="uml-edge" data-from="Selector" data-to="Outputs" d="M965 145 L1035 145" marker-end="url(#arrow-alu-block)"/><path class="uml-edge" data-from="Control code" data-to="Selector" d="M890 235 L890 180" marker-end="url(#arrow-alu-block)"/></svg></div>
+        <figcaption>Block diagram. Select a module to see how it works.</figcaption>
+      </figure>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Control</th><th scope="col">Operation</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>AND</td><td>y</td></tr>
+            <tr><td>1</td><td>NAND</td><td>y</td></tr>
+            <tr><td>2</td><td>OR</td><td>y</td></tr>
+            <tr><td>3</td><td>NOR</td><td>y</td></tr>
+            <tr><td>4</td><td>XOR</td><td>y</td></tr>
+            <tr><td>5</td><td>XNOR</td><td>y</td></tr>
+            <tr><td>6</td><td>NOT</td><td>not-a in x, not-b in y</td></tr>
+            <tr><td>7</td><td>Shift a</td><td>left and right shifts in x and y</td></tr>
+            <tr><td>8</td><td>Add with carry in</td><td>sum in y, carry out in x</td></tr>
+            <tr><td>9</td><td>Subtract with borrow in</td><td>difference in y, borrow out in x</td></tr>
+            <tr><td>A</td><td>Multiply</td><td>high half in x, low half in y</td></tr>
+            <tr><td>B</td><td>Divide</td><td>quotient in x, remainder in y</td></tr>
+            <tr><td>C to F</td><td>Not defined</td><td>both 0, invalid flag set</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>There are two outputs because some answers do not fit in one. Multiplying two 4-bit numbers can need 8 bits, and a division has both a quotient and a remainder. Four of the sixteen control codes are unused, and choosing one raises a flag instead of returning a misleading zero.</p>
+    </section>
+
+    <section>
+      <h2>How the arithmetic is made</h2>
+      <ul>
+        <li><strong>Adding.</strong> A full adder adds three single bits and produces a sum and a carry. Chain four of them, each passing its carry to the next, and you can add two 4-bit numbers.</li>
+        <li><strong>Subtracting.</strong> The same idea with one-bit subtractors passing a borrow along the chain.</li>
+        <li><strong>Multiplying.</strong> The way it is done on paper. For each bit of the second number, make a copy of the first shifted into position, then add the copies together using the adders already built.</li>
+        <li><strong>Dividing.</strong> Returns a quotient and a remainder, with dividing by zero defined to return zeros.</li>
+        <li><strong>Any width.</strong> A second version takes the bit width as a parameter. Its adder is still a chain of full adders, generated to whatever length is asked for; its multiplier and divider lean on Verilog’s own operators.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Testing it</h2>
+      <p>A 4-bit ALU has two 4-bit inputs, a carry bit and a 4-bit control code. That is 13 bits, so 8,192 possible inputs in total. The testbench tries every one of them and records the result, so there is no input the design has not been seen to handle.</p>
+      <p>At 16 or 32 bits that stops being possible, so the testbench switches to random inputs, at least 10,000 per width. The results were checked as waveforms in GTKWave, and each report walks through them operation by operation.</p>
+    </section>
+
+    <section>
+      <h2>How the work flowed</h2>
+      <p>The project was developed and handed in as three steps, then gathered into one repository. The graph below follows that repository on GitHub.</p>
+      <figure class="diagram" data-select data-repo="spjinx/alu-verilog" data-branch="main">
+        <div class="scroll"><svg class="uml" width="300" height="36" viewBox="0 0 300 36" role="img" aria-labelledby="t-git-alu"><title id="t-git-alu">Git graph, oldest commit on the left</title><circle class="uml-pick me" cx="18" cy="18" r="4.2" data-name="9099040" data-info="2026-12-02|Shelby Jenkins|Add ALU project: gates, 4-bit modules and the final ALU, with reports"/></svg></div>
+        <figcaption>Each dot is a commit, oldest on the left. Select a dot to read the commit.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>My part</h2>
+      <p>This was a three-person group project, and I did most of the work on it. The repository holds all of the Verilog and the three reports.</p>
+    </section>
+
+    <section>
+      <h2>Source</h2>
+      <script type="application/json" id="uml-data">{"classes": {"Step 1: gates": {"kind": "Step", "about": "Learned Verilog and the simulator on the smallest pieces: single-bit NAND, NOR and NOT gates and a shifter, each with a testbench and a waveform.", "members": []}, "Step 2: 4-bit modules": {"kind": "Step", "about": "Every operation the ALU would need, as its own tested 4-bit module: seven logic operations, a shifter, an adder, a subtractor, a multiplier and a divider.", "members": []}, "Step 3: the ALU": {"kind": "Step", "about": "All of the step 2 modules behind a single control input, with an output flag for control codes that mean nothing.", "members": []}, "Any width": {"kind": "Extension", "about": "The same design with the bit width as a parameter, so one description gives an 8, 16 or 32-bit ALU.", "members": []}, "Inputs": {"kind": "Signals", "about": "Two values, a and b, and a single carry or borrow bit. Every module receives them at the same time.", "members": []}, "Selector": {"kind": "Logic", "about": "All twelve modules compute their answer on every input. The selector looks at the control code and lets exactly one answer through.", "members": []}, "Control code": {"kind": "Signal", "about": "Four bits, so sixteen possible codes. Twelve are used; the other four raise the invalid flag.", "members": []}, "Outputs": {"kind": "Signals", "about": "Two values, x and y, because some operations produce two results, such as a product too wide for one or a quotient and a remainder. The invalid flag marks an undefined control code.", "members": []}, "AND": {"kind": "Module, control code 0", "about": "Each output bit is 1 only where both inputs are 1.", "members": []}, "NAND": {"kind": "Module, control code 1", "about": "The opposite of AND.", "members": []}, "OR": {"kind": "Module, control code 2", "about": "Each output bit is 1 where either input is 1.", "members": []}, "NOR": {"kind": "Module, control code 3", "about": "The opposite of OR.", "members": []}, "XOR": {"kind": "Module, control code 4", "about": "Each output bit is 1 where the inputs differ.", "members": []}, "XNOR": {"kind": "Module, control code 5", "about": "Each output bit is 1 where the inputs match.", "members": []}, "NOT": {"kind": "Module, control code 6", "about": "Flips every bit. It returns both inverted inputs at once: not-a in x and not-b in y.", "members": []}, "Shift": {"kind": "Module, control code 7", "about": "Shifts a left or right. The second input sets the direction, the distance and what fills the vacated bits.", "members": []}, "Add": {"kind": "Module, control code 8", "about": "Four full adders chained so each one’s carry feeds the next. Sum in y, carry out in x.", "members": []}, "Subtract": {"kind": "Module, control code 9", "about": "Four one-bit subtractors chained by their borrows. Difference in y, borrow out in x.", "members": []}, "Multiply": {"kind": "Module, control code A", "about": "Makes one shifted copy of a for each bit of b, then adds them with the 4-bit adders. The 8-bit product is split across x and y.", "members": []}, "Divide": {"kind": "Module, control code B", "about": "Returns the quotient in x and the remainder in y. Dividing by zero returns zeros.", "members": []}}, "engine": {}, "edges": [{"from": "Selector", "to": "AND", "label": "chooses"}, {"from": "Selector", "to": "NAND", "label": "chooses"}, {"from": "Selector", "to": "OR", "label": "chooses"}, {"from": "Selector", "to": "NOR", "label": "chooses"}, {"from": "Selector", "to": "XOR", "label": "chooses"}, {"from": "Selector", "to": "XNOR", "label": "chooses"}, {"from": "Selector", "to": "NOT", "label": "chooses"}, {"from": "Selector", "to": "Shift", "label": "chooses"}, {"from": "Selector", "to": "Add", "label": "chooses"}, {"from": "Selector", "to": "Subtract", "label": "chooses"}, {"from": "Selector", "to": "Multiply", "label": "chooses"}, {"from": "Selector", "to": "Divide", "label": "chooses"}]}</script>
+      <p class="actions">
+        <a class="btn primary" href="https://github.com/spjinx/alu-verilog">View the source</a>
+        <a class="btn" href="index.html#projects">Back to projects</a>
+      </p>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Shelby Jenkins · shelby.ink</p></div>
+</footer>
+
+</body>
+</html>
