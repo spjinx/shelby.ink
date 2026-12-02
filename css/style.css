@@ -156,6 +156,40 @@ footer .wrap { padding-block: var(--space-4); }
 .case figcaption { max-width: 66ch; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-3); align-items: start; }
 
+/* UML diagrams (js/uml.js). Without scripts each is a plain picture that scrolls sideways if it is too wide.
+   With scripts it fits its frame, zooms and drags, and its classes can be selected. */
+.diagram .scroll { overflow-x: auto; }
+.uml { display: block; font-family: var(--font); font-size: var(--text-s); }
+.uml text { fill: var(--foreground); }
+.uml .uml-kind, .uml .uml-label { fill: var(--muted); }
+.uml .uml-name { font-weight: 700; }
+.uml-box rect { fill: var(--background); stroke: var(--accent); stroke-width: 1.5; }
+.uml-box.gd rect { stroke-dasharray: 6 4; }
+.uml-box.engine rect { stroke: var(--muted); stroke-width: 1; }
+.uml-box line { stroke: var(--accent); stroke-width: 1; }
+.uml-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.uml marker path, .uml-dot { fill: var(--muted); }
+.uml marker.uml-hollow path { fill: var(--background); stroke: var(--muted); stroke-width: 1.2; }
+.uml-end { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+
+.diagram.live .scroll { overflow: hidden; }
+.diagram.live .uml { width: 100%; height: auto; max-height: 80vh; cursor: grab; touch-action: pan-y; }
+.diagram.live.zoomed .uml { touch-action: none; }
+.diagram.live .uml.dragging { cursor: grabbing; }
+.diagram.live[data-select] .uml-box { cursor: pointer; }
+.uml-box:focus-visible { outline: none; }
+.uml-box:focus-visible rect, .uml-box.on rect { stroke: var(--foreground); stroke-width: 2.5; }
+.uml.has-selection .uml-box:not(.on):not(.near), .uml.has-selection .uml-edge:not(.on), .uml.has-selection .uml-label:not(.on) { opacity: .25; }
+.uml.has-selection .uml-edge.on { stroke: var(--foreground); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.tool { font: inherit; font-size: var(--text-s); padding: .3rem .8rem; color: var(--accent); background: none; border: 1.5px solid var(--accent); cursor: pointer; }
+.tool:hover { color: var(--background); background: var(--accent); }
+.tool:active { color: var(--background); background: var(--muted); border-color: var(--muted); }
+.tool:disabled { color: var(--muted); border-color: var(--muted); background: none; cursor: default; }
+.uml-info { display: grid; gap: var(--space-1); max-width: 66ch; min-height: 3.2em; }
+.uml-info p { font-size: var(--text-s); color: var(--muted); }
+.uml-info strong { color: var(--foreground); }
+
 /* ==== Exceptions kept on purpose ============================================
    1. Ink under the header: three wavy layers slide right to left; blots sit at its ends
       (drawn by js/header-ink.js). */
