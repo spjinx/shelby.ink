@@ -47,7 +47,7 @@ strong { font-weight: 700; }
 code { font: inherit; }
 
 a { color: var(--accent); text-underline-offset: .2em; }
-a:hover { color: var(--foreground); }
+@media (hover: hover) { a:hover { color: var(--foreground); } }
 a:active { color: var(--muted); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -55,7 +55,8 @@ a:active { color: var(--muted); }
 .defs { position: absolute; width: 0; height: 0; }
 .skip { position: absolute; left: var(--space-2); top: -4rem; z-index: 10; padding: var(--space-1) var(--space-2); background: var(--foreground); color: var(--background); }
 .skip:focus { top: var(--space-1); }
-.skip:hover, .skip:active { color: var(--background); }
+.skip:active { color: var(--background); }
+@media (hover: hover) { .skip:hover { color: var(--background); } }
 
 h1 { font: 700 var(--text-xl)/1 var(--font); letter-spacing: -.01em; }
 h2 { font: 700 var(--text-l)/1.15 var(--font); margin-bottom: var(--space-4); }
@@ -75,7 +76,8 @@ html { overflow-x: clip; }
 .mark span { color: var(--accent-strong); }
 nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 nav a { color: var(--background); font-size: var(--text-s); text-decoration: none; padding-block: .25rem; border-bottom: 2px solid transparent; }
-nav a:hover, nav a.here { color: var(--background); border-bottom-color: var(--accent-strong); }
+nav a.here { color: var(--background); border-bottom-color: var(--accent-strong); }
+@media (hover: hover) { nav a:hover { color: var(--background); border-bottom-color: var(--accent-strong); } }
 nav a:active { color: var(--accent-strong); }
 .top :focus-visible { outline-color: var(--accent-strong); }
 nav { align-items: center; }
@@ -86,13 +88,23 @@ nav a.resume { font-weight: 700; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu summary::after { content: ""; display: inline-block; margin-left: .4rem; vertical-align: middle; border: .3rem solid transparent; border-top-color: currentColor; border-bottom-width: 0; }
 .menu[open] summary::after { transform: rotate(180deg); }
-.menu summary:hover, .menu summary.here, .menu[open] summary { color: var(--background); border-bottom-color: var(--accent-strong); }
+.menu summary.here, .menu[open] summary { color: var(--background); border-bottom-color: var(--accent-strong); }
+@media (hover: hover) { .menu summary:hover { color: var(--background); border-bottom-color: var(--accent-strong); } }
 .menu summary:active { color: var(--accent-strong); }
 .menu-list { position: absolute; z-index: 6; top: calc(100% + .6rem); left: 0; width: min(19rem, 82vw); display: grid; gap: .2rem; padding: var(--space-2); background: var(--foreground); border: 1px solid var(--muted); }
 .menu-list p { font-weight: 700; }
 .menu-list ul { display: grid; gap: .1rem; margin-bottom: var(--space-1); padding-left: var(--space-2); }
 .menu-list a { display: block; }
 .menu-list a[aria-current] { border-bottom-color: var(--accent-strong); width: fit-content; }
+/* on a narrow screen the Projects menu spans the page instead of hanging off its right edge */
+@media (max-width: 600px) {
+  .menu { position: static; }
+  .menu-list { left: 20px; right: 20px; top: 100%; width: auto; }
+}
+/* "Pause motion" (js/reveal.js): looks like the other navigation items, stops the ink and the flower video */
+.motion { font: inherit; font-size: var(--text-s); color: var(--background); background: none; border: 0; border-bottom: 2px solid transparent; padding: .25rem 0; cursor: pointer; }
+@media (hover: hover) { .motion:hover { border-bottom-color: var(--accent-strong); } }
+.motion:active { color: var(--accent-strong); }
 .intro { max-width: var(--measure); margin-top: calc(var(--space-3) * -1); margin-bottom: var(--space-3); color: var(--muted); }
 
 /* ---- buttons ------------------------------------------------------------- */
@@ -100,9 +112,9 @@ nav a.resume { font-weight: 700; }
 .btn { position: relative; z-index: 0; display: inline-block; padding: .65rem 1.5rem; color: var(--background); font-weight: 700; text-decoration: none; }
 .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--foreground); filter: url(#rough); }
 .btn.primary::before { background: var(--accent); }
-.btn:hover { color: var(--background); }
-.btn:hover::before { background: var(--accent); }
-.btn.primary:hover::before { background: var(--foreground); }
+@media (hover: hover) { .btn:hover { color: var(--background); } }
+@media (hover: hover) { .btn:hover::before { background: var(--accent); } }
+@media (hover: hover) { .btn.primary:hover::before { background: var(--foreground); } }
 .btn:active::before, .btn.primary:active::before { background: var(--muted); }
 
 /* ---- home page ----------------------------------------------------------- */
@@ -126,7 +138,7 @@ h2::after { content: ""; display: block; width: 4.5rem; height: .4rem; margin-to
 .project > p, .did { max-width: var(--measure); }
 .project.lead { grid-column: 1 / -1; gap: var(--space-2); }
 .project h3 a { color: var(--foreground); }
-.project h3 a:hover { color: var(--accent); }
+@media (hover: hover) { .project h3 a:hover { color: var(--accent); } }
 
 /* Tables on case-study pages: rules between rows only */
 .case table { border-collapse: collapse; width: 100%; max-width: 44rem; font-size: var(--text-s); }
@@ -139,7 +151,7 @@ h2::after { content: ""; display: block; width: 4.5rem; height: .4rem; margin-to
 .branch-view { display: grid; gap: var(--space-2); max-width: 66ch; }
 .branch-view label { font-size: var(--text-s); color: var(--muted); }
 .branch-pick { font: inherit; font-size: var(--text-s); color: var(--foreground); background: var(--background); border: 1.5px solid var(--accent); padding: .25rem .5rem; }
-.branch-pick:hover { border-color: var(--foreground); }
+@media (hover: hover) { .branch-pick:hover { border-color: var(--foreground); } }
 /* commit list: a date on the left, the commit on the right, like the Experience list */
 .commit-list { display: grid; gap: var(--space-2); max-width: 66ch; }
 .commit-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-1) var(--space-2); }
@@ -176,7 +188,7 @@ h2::after { content: ""; display: block; width: 4.5rem; height: .4rem; margin-to
 /* coursework opens on request; the browser's own disclosure control, restyled only in colour */
 details { display: grid; gap: var(--space-1); }
 summary { width: fit-content; cursor: pointer; color: var(--accent); }
-summary:hover { color: var(--foreground); }
+@media (hover: hover) { summary:hover { color: var(--foreground); } }
 summary:active { color: var(--muted); }
 details[open] summary { margin-bottom: var(--space-1); }
 details .list + .list { margin-top: var(--space-1); }
@@ -236,7 +248,8 @@ footer .wrap { padding-block: var(--space-4); }
 .uml-pick.a2 { fill: var(--muted); }
 .uml-pick.a3 { fill: var(--background); stroke: var(--foreground); stroke-width: 1.4; }
 .uml-pick.a4 { fill: var(--background); stroke: var(--muted); stroke-width: 1.4; }
-.uml-pick.on { stroke: var(--foreground); stroke-width: 3; }
+.uml-pick.on, .uml-pick:focus-visible { stroke: var(--foreground); stroke-width: 3; }
+.uml-pick:focus-visible { outline: none; }
 .uml marker[id^="dia"] path { fill: var(--muted); }
 
 .diagram.live .scroll { overflow: hidden; }
@@ -250,7 +263,7 @@ footer .wrap { padding-block: var(--space-4); }
 .uml.has-selection .uml-edge.on { stroke: var(--foreground); }
 .tools { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .tool { font: inherit; font-size: var(--text-s); padding: .3rem .8rem; color: var(--accent); background: none; border: 1.5px solid var(--accent); cursor: pointer; }
-.tool:hover { color: var(--background); background: var(--accent); }
+@media (hover: hover) { .tool:hover { color: var(--background); background: var(--accent); } }
 .tool:active { color: var(--background); background: var(--muted); border-color: var(--muted); }
 .tool:disabled { color: var(--muted); border-color: var(--muted); background: none; cursor: default; }
 .uml-info { display: grid; gap: var(--space-1); max-width: 66ch; min-height: 3.2em; }
@@ -304,16 +317,23 @@ footer .wrap { padding-block: var(--space-4); }
 /* js/mark-ink.js draws the moving ink on a canvas; when it is running the plain blot above is switched off */
 .mark-ink { position: absolute; z-index: -1; pointer-events: none; }
 .mark.ink-live::before, .mark.ink-live::after { display: none; }
-.mark:not(.ink-live):hover, .mark:not(.ink-live):focus-visible, .mark.inked { color: var(--foreground); transition-duration: .45s; }
-.mark:not(.ink-live):hover span, .mark:not(.ink-live):focus-visible span, .mark.inked span { color: var(--accent); transition-duration: .45s; }
-.mark:hover::before, .mark:focus-visible::before { transform: scale(1, 1); opacity: 1; transition-duration: .55s, .3s; }
-.mark:hover::after, .mark:focus-visible::after { transform: scaleY(1); opacity: 1; transition-duration: .7s, .3s; transition-delay: .25s; }
+.mark:not(.ink-live):focus-visible, .mark.inked { color: var(--foreground); transition-duration: .45s; }
+@media (hover: hover) { .mark:not(.ink-live):hover { color: var(--foreground); transition-duration: .45s; } }
+.mark:not(.ink-live):focus-visible span, .mark.inked span { color: var(--accent); transition-duration: .45s; }
+@media (hover: hover) { .mark:not(.ink-live):hover span { color: var(--accent); transition-duration: .45s; } }
+.mark:focus-visible::before { transform: scale(1, 1); opacity: 1; transition-duration: .55s, .3s; }
+@media (hover: hover) { .mark:hover::before { transform: scale(1, 1); opacity: 1; transition-duration: .55s, .3s; } }
+.mark:focus-visible::after { transform: scaleY(1); opacity: 1; transition-duration: .7s, .3s; transition-delay: .25s; }
+@media (hover: hover) { .mark:hover::after { transform: scaleY(1); opacity: 1; transition-duration: .7s, .3s; transition-delay: .25s; } }
 
 /* 5. Ink dripping from the pointer (js/cursor-ink.js), drawn in black over the whole window, each
       splat at its own strength.
       Moving between pages cross-fades, so the ink and the page carry over without a flash. */
 .cursor-ink { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1000; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* "Pause motion" holds the ink where it is. */
+.still .top::after { animation-play-state: paused; }
 
 /* People who ask for reduced motion get none of these. */
 @media (prefers-reduced-motion: reduce) {

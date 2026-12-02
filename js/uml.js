@@ -61,6 +61,7 @@
       view.x = Math.min(W - view.w, Math.max(0, view.x)); view.y = Math.min(H - view.h, Math.max(0, view.y));
       svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h);
       fig.classList.toggle('zoomed', view.w < W - .5);
+      if (pans) pans.forEach(function (b) { b.hidden = view.w >= WB - .5; });   // only useful once zoomed in
       out.disabled = view.w >= WB - .5;
       inn.disabled = view.w <= WB / 5 + .5;
       reset.disabled = view.w >= WB - .5 && view.x < .5 && view.y < .5;
@@ -81,6 +82,10 @@
       tools.appendChild(button('Earlier', function () { view.x -= view.w * .8; apply(); }));
       tools.appendChild(button('Later', function () { view.x += view.w * .8; apply(); }));
     }
+    var pans = [['Left', -1, 0], ['Right', 1, 0], ['Up', 0, -1], ['Down', 0, 1]].map(function (p) {   // moving a zoomed picture without dragging
+      var b = button(p[0], function () { view.x += p[1] * view.w * .4; view.y += p[2] * view.h * .4; apply(); });
+      b.hidden = true; tools.appendChild(b); return b;
+    });
     fig.insertBefore(tools, fig.firstChild);
 
     var drag = null, moved = false;
@@ -108,6 +113,13 @@
       apply();
     });
 
+    svg.setAttribute('tabindex', '0');                     // with the keyboard: the arrow keys move a zoomed picture
+    svg.addEventListener('keydown', function (e) {
+      var step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!step || view.w >= WB - .5 || (e.target.closest && e.target.closest('.uml-pick'))) return;
+      view.x += step[0] * view.w * .4; view.y += step[1] * view.h * .4; apply(); e.preventDefault();
+    });
+
     // ---- selecting something
     if (!fig.hasAttribute('data-select')) return;
     var info = document.createElement('div');
@@ -123,7 +135,7 @@
       info.textContent = '';
       var head = document.createElement('p');
       if (title) { var b = document.createElement('strong'); b.textContent = title; head.appendChild(b); }
-      else head.textContent = picks.length ? 'Select a commit to read it.' : 'Select a box to see what it does and what it connects to.';
+      else head.textContent = picks.length ? 'Select a commit to read it. With a keyboard, the Left and Right arrow keys move along the graph.' : 'Select a box to see what it does and what it connects to.';
       info.appendChild(head);
       (rows || []).forEach(function (line) {
         var row = document.createElement('p');
@@ -162,14 +174,44 @@
         if (e.key === 'Escape') show(null);
       });
     });
-    svg.addEventListener('click', function (e) {          // commits, including dots added later: date | author | message
-      var dot = e.target.closest ? e.target.closest('.uml-pick') : null;
-      if (!dot || moved) return;
-      [].forEach.call(svg.querySelectorAll('.uml-pick.on'), function (d) { d.classList.remove('on'); });
-      dot.classList.add('on');
+    // Commits, including dots added later. data-info holds: date | author | message.
+    // The whole graph is one keyboard stop: Left and Right move along it, Home and End jump to its ends.
+    function dots() {
+      return [].slice.call(svg.querySelectorAll('.uml-pick')).sort(function (a, b) { return a.getAttribute('cx') - b.getAttribute('cx') || a.getAttribute('cy') - b.getAttribute('cy'); });
+    }
+    function choose(dot, focus) {
+      dots().forEach(function (d) { d.classList.toggle('on', d === dot); d.setAttribute('tabindex', d === dot ? '0' : '-1'); });
       var p = dot.getAttribute('data-info').split('|');
       say('Commit ' + dot.getAttribute('data-name'), [['Date', p[0]], ['Author', p[1]], ['Message', p.slice(2).join('|')]]);
+      var cx = +dot.getAttribute('cx');
+      if (cx < view.x + 10 || cx > view.x + view.w - 10) { view.x = cx - view.w / 2; apply(); }   // bring it into view
+      if (focus) dot.focus();
+    }
+    function prepare() {
+      var all = dots();
+      if (!all.length) return;
+      all.forEach(function (d) {
+        var p = d.getAttribute('data-info').split('|');
+        d.setAttribute('role', 'button');
+        d.setAttribute('aria-label', 'Commit ' + d.getAttribute('data-name') + ', ' + p[0] + ', ' + p[1]);
+        if (!d.hasAttribute('tabindex')) d.setAttribute('tabindex', '-1');
+      });
+      if (!svg.querySelector('.uml-pick[tabindex="0"]')) all[all.length - 1].setAttribute('tabindex', '0');
+    }
+    svg.addEventListener('click', function (e) {
+      var dot = e.target.closest ? e.target.closest('.uml-pick') : null;
+      if (dot && !moved) choose(dot, false);
     });
+    svg.addEventListener('keydown', function (e) {
+      var dot = e.target.closest ? e.target.closest('.uml-pick') : null;
+      if (!dot) return;
+      if (e.key === 'Enter' || e.key === ' ') { choose(dot, false); e.preventDefault(); return; }
+      var all = dots(), i = all.indexOf(dot), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+      if (to === undefined) return;
+      choose(all[Math.max(0, Math.min(all.length - 1, to))], true); e.preventDefault();
+    });
+    svg.addEventListener('uml-resize', prepare);
+    prepare();
     if (boxes.length) show(null); else say(null);
   });
 })();

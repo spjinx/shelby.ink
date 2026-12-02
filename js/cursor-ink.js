@@ -90,7 +90,10 @@
     splats.push(s);
     if (splats.length > MOST) splats.shift();
   }
-  function drop(x, y, vx, vy, size, air) { drops.push({ x: x, y: y, vx: vx, vy: vy, r: size, air: air }); wake(); }
+  function drop(x, y, vx, vy, size, air) {
+    if (document.documentElement.classList.contains('still')) return;       // "Pause motion" is on
+    drops.push({ x: x, y: y, vx: vx, vy: vy, r: size, air: air }); wake();
+  }
 
   function frame() {
     raf = 0;

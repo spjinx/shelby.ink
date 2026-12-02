@@ -21,12 +21,18 @@
   v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true });
   v.addEventListener('error', still, true);
   v.load();
-  var p = v.play();
-  if (p && p.catch) p.catch(still);
+  // "Pause motion" (js/reveal.js) holds the video on its current frame
+  function run() {
+    if (document.documentElement.classList.contains('still')) { v.pause(); if (!v.currentTime) v.poster = v.getAttribute('data-poster'); v.classList.add('on'); return; }
+    var p = v.play();
+    if (p && p.catch) p.catch(still);
+  }
+  run();
+  document.addEventListener('motion-change', run);
 
   // Don't decode video nobody can see.
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) v.pause();
-    else { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+    else run();
   });
 })();
