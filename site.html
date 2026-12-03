@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>shelby.ink · Shelby Jenkins</title>
+<meta name="description" content="How this site was built: plain HTML first, fast to load, accessible, and a little ink from the cursor.">
+<meta property="og:title" content="shelby.ink">
+<meta property="og:description" content="How this site was built: plain HTML first, fast to load, accessible, and a little ink from the cursor.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shelby.ink/site.html">
+<link rel="canonical" href="https://shelby.ink/site.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1120'/%3E%3Cpath d='M5 21c6-9 15-12 23-10-7 2-12 6-15 13-2-3-5-4-8-3z' fill='%23e9eef7'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%237ea8ff'/%3E%3C/svg%3E">
+<script>document.documentElement.className = "js";</script>
+<script defer src="js/reveal.js?v=6" onerror="document.documentElement.className=''"></script>
+<script defer src="js/header-ink.js?v=6"></script>
+<script defer src="js/mark-ink.js?v=6"></script>
+<script defer src="js/cursor-ink.js?v=6"></script>
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body class="case">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true"><filter id="rough" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="blot" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.9 0 0 0 1.42" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="index.html">shelby<span>.ink</span></a>
+    <nav aria-label="Site">
+      <details class="menu">
+        <summary data-section="projects creative">Projects</summary>
+        <div class="menu-list">
+          <p><a href="index.html#projects">Computer science</a></p>
+          <ul>
+          <li><a href="castlemist.html">castlemist</a></li>
+          <li><a href="webrogue.html">WebRogue</a></li>
+          <li><a href="clearpath.html">ClearPath</a></li>
+          <li><a href="compiler.html">A compiler for mC</a></li>
+          <li><a href="alu.html">An ALU in Verilog</a></li>
+          <li><a href="os.html">Operating systems coursework</a></li>
+          <li><a href="security.html">Computer security</a></li>
+          <li><a href="site.html" aria-current="page">shelby.ink</a></li>
+          </ul>
+          <p><a href="index.html#creative">3D and creative work</a></p>
+          <ul>
+          <li><a href="talons.html">Talon gauntlets</a></li>
+          <li><a href="pizza-jam.html">Pizza Jam</a></li>
+          </ul>
+        </div>
+      </details>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="resume" href="assets/Shelby-Jenkins-Resume.pdf">Résumé (PDF)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="head">
+    <h1>shelby.ink</h1>
+    <span class="stroke" aria-hidden="true"></span>
+    <p class="lede">The site you are reading. I wanted it to load fast, look professional, work for everyone who opens it, and still have a little ink on it.</p>
+    <dl class="facts">
+      <div><dt>What it is</dt><dd>My portfolio and résumé site</dd></div>
+      <div><dt>Built with</dt><dd>HTML, one stylesheet, a little JavaScript</dd></div>
+      <div><dt>When</dt><dd>December 2026</dd></div>
+    </dl>
+  </div>
+
+  <article>
+
+    <section>
+      <h2>What I wanted</h2>
+      <p>The people who open this site are mostly hiring for help desk and support roles. They are busy, they may be on a phone, and some of them use a screen reader, a keyboard, or a browser with animation turned off. So I set four goals and ranked them:</p>
+      <ol>
+        <li><strong>Quick.</strong> The words should be on screen before anything decorative starts to load.</li>
+        <li><strong>Professional.</strong> It should read like a résumé with evidence behind it, not like a demo reel.</li>
+        <li><strong>Usable by everyone.</strong> Nothing important should depend on a mouse, on motion, or on a large screen.</li>
+        <li><strong>A little creative.</strong> My name is on an .ink address, so there should be ink somewhere.</li>
+      </ol>
+      <p>When two goals pulled against each other, the one higher on the list won.</p>
+    </section>
+
+    <section>
+      <h2>Why it is mostly HTML</h2>
+      <p>An earlier version of this site was a starter app built on a JavaScript framework. I replaced it with plain pages. A portfolio is a set of documents, and HTML is already good at documents: it loads fast, it works on any device, and assistive technology understands it without extra work.</p>
+      <ul>
+        <li><strong>Every page is a finished file.</strong> There is no build step and nothing to assemble in the browser. If the scripts fail to load, the content is all still there.</li>
+        <li><strong>One stylesheet for the whole site.</strong> It is about 25 KB and every page shares it, so the second page you open is already styled.</li>
+        <li><strong>Eight small scripts, one job each.</strong> The flower video, the header ink, the ink behind the site name, the cursor ink, the gallery, the diagrams, the commit graphs, and the scroll reactions. None of them is needed to read a page.</li>
+        <li><strong>No framework and no tracking.</strong> Nothing is downloaded that the page does not use.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Text first, decoration after</h2>
+      <p>The scripts are deferred, so the browser lays out the text before it runs any of them. The flower video behind the home page is not downloaded until the page has finished loading, and it only fades in once it is actually playing. On a slow connection you read the page first and the flowers arrive later, or not at all.</p>
+      <p>The commit graphs on the project pages follow the same rule. Each graph is drawn into the page as a snapshot, so it shows at once. A script then asks GitHub for anything newer and adds it. If GitHub cannot be reached, the snapshot simply stays.</p>
+    </section>
+
+    <section>
+      <h2>Looking professional</h2>
+      <p>I gave myself constraints and kept to them:</p>
+      <ul>
+        <li>One typeface, in two weights and no more than four sizes.</li>
+        <li>Two colors and three neutrals, named for what they do, such as background, foreground and accent.</li>
+        <li>No cards around everything, no badges, no gradients and no glow.</li>
+        <li>Plain sentences. Each project says what it is, what my part was, and what I used.</li>
+      </ul>
+      <p>The limits are the point. With fewer choices on the page, the work is what stands out.</p>
+    </section>
+
+    <section>
+      <h2>The ink</h2>
+      <p>This is the one place I let the site show off. Ink drips from the pointer as it moves. A slow pointer leaves round blots that sometimes run down the page. A fast one throws long splats in the direction of travel. A sudden change of direction flings a burst the way the pointer was going. Every splat is a little different, and each fades after about five seconds.</p>
+      <p>There is also ink spattered under the header, an ink wash that bleeds out behind the site name when you point at it, and underlines that draw themselves as you scroll.</p>
+      <p>I kept it from getting in the way:</p>
+      <ul>
+        <li>The cursor ink only runs for a mouse or trackpad. On a phone it does not exist, so it costs nothing there.</li>
+        <li>It is drawn over the page and never blocks a click or a link.</li>
+        <li>It is skipped entirely when the visitor has asked their device for reduced motion.</li>
+        <li>A Pause motion control in the navigation stops everything that moves by itself, and the choice is remembered.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Working for everyone</h2>
+      <p>Accessibility was a requirement from the start, not a pass at the end. I am blind in one eye, so I notice quickly when a site assumes how its visitor sees.</p>
+      <ul>
+        <li><strong>Keyboard.</strong> A skip link jumps past the navigation. The menu closes with Escape. The commit graphs and class diagrams can be reached and read with the keyboard, not only by hovering.</li>
+        <li><strong>Motion.</strong> With reduced motion set, the flower video becomes a still image and the ink effects fall back to plain versions.</li>
+        <li><strong>Touch.</strong> Hover effects only apply on devices that can hover, so nothing gets stuck highlighted after a tap.</li>
+        <li><strong>Small screens.</strong> Pages are a single column on a phone, the Projects menu fits the width of the screen, and nothing scrolls sideways.</li>
+        <li><strong>Without scripts.</strong> Every page still reads top to bottom with all of its content.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What I learned</h2>
+      <p>Deciding the order of the goals before writing anything made later choices easy. When the cursor ink first caused sideways scrolling on narrow windows, the answer was already settled: usability outranks decoration, so the ink was fixed to stay inside the page.</p>
+      <p>It is also the same thinking I would bring to a support desk. Start with what the person in front of you needs, make that work reliably on whatever they are using, and only then add the extras.</p>
+      <p class="actions">
+        <a class="btn primary" href="https://github.com/spjinx/shelby.ink">View the code on GitHub</a>
+        <a class="btn" href="index.html#projects">Back to projects</a>
+      </p>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Shelby Jenkins · shelby.ink</p></div>
+</footer>
+
+</body>
+</html>
