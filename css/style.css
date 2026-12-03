@@ -219,6 +219,9 @@ footer .wrap { padding-block: var(--space-4); }
 .case h2 { margin-bottom: 0; }
 .case h3 { margin-top: var(--space-2); }
 .case section ul { display: grid; gap: var(--space-1); padding-left: 1.2rem; list-style: disc; }
+.clip { display: grid; gap: var(--space-1); max-width: 48rem; }
+.clip video { display: block; width: 100%; height: auto; border: 1px solid var(--muted); background: var(--background); }
+.clip figcaption { max-width: var(--measure); }
 .case figure { display: grid; gap: var(--space-1); }
 .case figcaption { max-width: 66ch; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-3); align-items: start; }
